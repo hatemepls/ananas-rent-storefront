@@ -24,6 +24,7 @@
       ...bike, rented_until: null, monthly_estimate: false, deposit_minor: 200000,
       rate_minor: dated ? daily * days * 100 : null
     }));
-    return json({demo: dated, inquiries_enabled: true, start, end, days, items});
+    const period = dated ? {start, end, days} : {};
+    return json({demo: dated, inquiries_enabled: true, ...period, items});
   };
 })();

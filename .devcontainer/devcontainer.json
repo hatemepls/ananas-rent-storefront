@@ -1,0 +1,9 @@
+{
+  "name": "Ananas Rent preview",
+  "image": "mcr.microsoft.com/devcontainers/javascript-node:1-22-bookworm",
+  "forwardPorts": [4173],
+  "portsAttributes": {
+    "4173": {"label": "Ananas Rent", "onAutoForward": "openPreview"}
+  },
+  "postAttachCommand": "nohup node preview/server.mjs >/tmp/ananas-rent-preview.log 2>&1 </dev/null &"
+}
