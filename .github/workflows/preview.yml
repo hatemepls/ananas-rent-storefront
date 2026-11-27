@@ -1,0 +1,34 @@
+name: Design preview
+on:
+  pull_request:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - run: node preview/build.mjs
+      - name: Capture mobile and desktop
+        run: |
+          for size in 390,844 1280,900; do
+            google-chrome --headless --no-sandbox --disable-gpu --disable-dev-shm-usage \
+              --hide-scrollbars --force-device-scale-factor=1 --lang=ru \
+              --user-data-dir="$RUNNER_TEMP/chrome-${size%,*}" --window-size="$size" \
+              --virtual-time-budget=3000 --screenshot="$PWD/dist/view-${size%,*}.png" \
+              "file://$PWD/dist/preview.html?lang=ru"
+            test -s "dist/view-${size%,*}.png"
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: design-preview
+          path: dist/
+          if-no-files-found: error
+          retention-days: 14
+      - name: Link preview
+        run: echo "Download **design-preview** below. Open **preview.html** in a browser to try the site. The two PNG files show the mobile and desktop layouts." >> "$GITHUB_STEP_SUMMARY"
