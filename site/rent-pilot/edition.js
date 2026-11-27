@@ -5,6 +5,7 @@ const RentEdition = (() => {
   const key = "ananas-rent-language";
   const mounted = document.body.dataset.sitePilot === "owner" && window.parent !== window;
   const buttons = [...document.querySelectorAll("#language-switch [data-lang]")];
+  const editionLinks = [...document.querySelectorAll('a[data-edition-link]')];
   const labels = [...document.querySelectorAll("[data-en], [data-en-label]")].map(el => ({
     el, text:el.dataset.en === undefined ? null : el.textContent, label:el.getAttribute("aria-label")
   }));
@@ -23,6 +24,11 @@ const RentEdition = (() => {
       if (el.dataset.enLabel !== undefined) el.setAttribute("aria-label", language === "en" ? el.dataset.enLabel : label);
     }
     for (const button of buttons) button.setAttribute("aria-pressed", String(button.dataset.lang === language));
+    for (const link of editionLinks) {
+      const url = new URL(link.href);
+      url.searchParams.set('lang', language);
+      link.href = url.pathname + url.search + url.hash;
+    }
     if (mounted) window.parent.postMessage({type:"ananas:site-language",language}, window.parent.location.origin);
   }
   for (const button of buttons) button.addEventListener("click", () => {

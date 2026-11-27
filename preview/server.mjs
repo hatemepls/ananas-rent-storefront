@@ -1,14 +1,16 @@
 import {createServer} from "node:http";
-import {renderPreview} from "./build.mjs";
+import {pages, renderPreview} from "./build.mjs";
 
 const port = 4173;
 createServer((req, res) => {
-  if (req.method !== "GET" || new URL(req.url, "http://localhost").pathname !== "/") {
+  const path = new URL(req.url, "http://localhost").pathname;
+  const page = path === "/" ? "preview.html" : path.slice(1);
+  if (req.method !== "GET" || !pages.has(page)) {
     res.writeHead(404).end();
     return;
   }
   try {
-    const html = renderPreview();
+    const html = renderPreview(page);
     res.writeHead(200, {"Content-Type":"text/html; charset=utf-8", "Cache-Control":"no-store"}).end(html);
   } catch (error) {
     console.error(error);

@@ -10,8 +10,10 @@ const base = "/rent-pilot/public.html";
 function assetPath(value, parent) {
   const url = new URL(value, new URL(parent, "https://preview.invalid"));
   if (url.origin !== "https://preview.invalid") throw new Error("Use a local preview asset: " + value);
-  const path = url.pathname === "/rent/api/photo" && url.searchParams.get("cover") === "pattaya"
-    ? "/rent-pilot/assets/pattaya-cover.jpg" : decodeURIComponent(url.pathname);
+  const covers = {pattaya:"pattaya-cover.jpg", mt07:"pattaya-mt07.jpg"};
+  const cover = covers[url.searchParams.get("cover")];
+  const path = url.pathname === "/rent/api/photo" && cover
+    ? "/rent-pilot/assets/" + cover : decodeURIComponent(url.pathname);
   const file = resolve(site, "." + path);
   if (!file.startsWith(site + sep)) throw new Error("Invalid site path: " + path);
   return file;
@@ -26,11 +28,26 @@ function dataUri(value, parent) {
 function scriptTag(source) {
   return "<script>" + source.replace(/<\/script/gi, "<\\/script") + "</script>";
 }
-export function renderPreview() {
-  let html = readFileSync(assetPath(base, base), "utf8");
-  const scripts = [readFileSync(resolve(directory, "fixtures.js"), "utf8")];
+export const pages = new Map([["preview.html", base], ["terms.html","/rent-pilot/terms.html"], ["rides.html","/rent-pilot/rides.html"]]);
+
+function previewScript(src) {
+  const source = readFileSync(assetPath(src, base), "utf8");
+  // Route public URLs to the unpacked preview both on localhost and under file://.
+  return source.replace("new URL('/rent/', location.origin)", "new URL('preview.html', location.href)")
+    .replace("location.assign('/rent/?lang='", "location.assign('preview.html?lang='")
+    .replace("link.href = url.pathname + url.search + url.hash", "link.href = url.href")
+    .replace("image.src='/rent-pilot/assets/rent-avatar-original.png'", "image.src=document.querySelector('link[rel=icon]').href");
+}
+
+export function renderPreview(page = "preview.html") {
+  let html = readFileSync(assetPath(pages.get(page), base), "utf8");
+  const scripts = page === "preview.html"
+    ? [readFileSync(resolve(directory, "fixtures.js"), "utf8"), readFileSync(resolve(site, "contract-pdf-lib.js"), "utf8")]
+    : [];
   html = html.replace(/<script\b([^>]*?)\bsrc=["']([^"']+)["']([^>]*)>\s*<\/script>/gi,
-    (_, before, src) => { scripts.push(readFileSync(assetPath(src, base), "utf8")); return ""; });
+    (_, before, src) => { scripts.push(previewScript(src)); return ""; });
+  html = html.replace(/href="\/rent\/\?page=(terms|rides)/g, 'href="$1.html')
+    .replaceAll('href="/rent/', 'href="preview.html');
   html = html.replace(/<link\b[^>]*rel="stylesheet"[^>]*href="([^"]+)"[^>]*>/gi, (_, href) => {
     const css = readFileSync(assetPath(href, base), "utf8");
     return "<style>" + css.replace(/url\(\s*["']?([^)'"]+?)["']?\s*\)/gi,
@@ -46,6 +63,6 @@ export function renderPreview() {
 if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   const output = resolve(directory, "../dist");
   mkdirSync(output, {recursive:true});
-  writeFileSync(resolve(output, "preview.html"), renderPreview());
-  console.log("dist/preview.html");
+  for (const name of pages.keys()) writeFileSync(resolve(output, name), renderPreview(name));
+  console.log("dist/preview.html, dist/terms.html, dist/rides.html");
 }

@@ -5,11 +5,11 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#10241d">
   <title data-en="Ananas Rent Co. — motorbike rental in Pattaya">Ananas Rent Co. — аренда байков в Паттайе</title>
-  <meta name="description" content="Ananas Rent Co. · Аренда байков в Паттайе. Choose your dates, check rates and request a motorbike booking.">
+  <meta name="description" content="Ananas Rent Co. · Аренда байков в Паттайе. See rates and the 30-day availability calendar, then choose your dates.">
   <meta property="og:type" content="website">
   <meta property="og:title" content="Ananas Rent Co. · Motorbike rental in Pattaya">
   <meta property="og:description" content="Выберите байк и даты · Check availability and request a booking.">
-  <meta property="og:image" content="https://ananasrent.cloud/rent/api/photo?cover=pattaya">
+  <meta property="og:image" content="https://ananasrent.cloud/rent/api/photo?cover=mt07">
   <meta property="og:url" content="https://ananasrent.cloud/">
   <link rel="canonical" href="https://ananasrent.cloud/">
   <link rel="icon" href="/rent-pilot/assets/rent-avatar-original.png">
@@ -17,16 +17,20 @@
   <link rel="stylesheet" href="/rent-pilot/assets/fonts.css">
   <link rel="stylesheet" href="/rent-pilot/site.css">
   <script src="/rent-pilot/edition.js" defer></script>
-  <script src="/rent-pilot/inquiry.js" defer></script>
-  <script src="/rent-pilot/catalog.js" defer></script>
+  <script src="/rent-pilot/inquiry.js?v=20261127-request-contact" defer></script>
+  <script src="/rent-pilot/catalog.js?v=20261127-receipt" defer></script>
 </head>
 <body data-brand="rent" data-site-pilot="public">
-  <header class="mast" id="top">
+  <header class="mast rental-mast" id="top">
     <div class="mast-inner">
-      <div class="brand" aria-label="Ananas Rent Co.">
+      <a class="brand" href="/rent/" data-edition-link aria-label="Ananas Rent Co. · Главная" data-en-label="Ananas Rent Co. · Home">
         <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 80 108" class="house-mark" aria-hidden="true" focusable="false"><g fill="none" stroke="#F8A81C" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M32 48C13 44 8 26 9 15C21 19 29 25 32 36C34 18 43 10 51 7C55 22 50 37 41 46"/><path d="M40 46C50 33 61 30 71 31C67 41 56 47 48 49"/><path d="M52 57C65 69 62 94 42 99C24 103 11 89 14 74C16 61 28 51 42 55"/><path d="M21 84C30 83 38 78 45 67"/><path d="M32 98C38 89 46 83 56 79"/></g></svg>
         <span class="brand-type">Ananas<small>RENT CO.</small></span>
-      </div>
+      </a>
+      <nav class="rental-nav" aria-label="Разделы сайта" data-en-label="Site sections">
+        <a href="/rent/?page=terms" data-edition-link data-en="Rental terms">Условия проката</a>
+        <a href="/rent/?page=rides" data-edition-link data-en="Where to ride">Куда съездить</a>
+      </nav>
       <div id="language-switch" role="group" aria-label="Язык сайта" data-en-label="Site language">
         <button type="button" data-lang="ru" lang="ru" aria-label="Русский" aria-pressed="true">RU</button>
         <button type="button" data-lang="en" lang="en" aria-label="English" aria-pressed="false">EN</button>
@@ -34,54 +38,108 @@
     </div>
   </header>
   <main class="wrap">
-    <header class="page-title">
+    <a id="saved-request-link" class="back-to-catalogue saved-request-link" href="/rent/?view=request" hidden>Связаться по заявке</a>
+    <section id="receipt-page" aria-label="Заявка на бронь" data-en-label="Booking request" hidden>
+      <div id="receipt-missing" hidden>
+        <h1 data-en="Ask about a request">Связаться по заявке</h1>
+        <p data-en="Enter the code from your screenshot or PDF. We’ll put it in a message for the rental team.">Введите код из скриншота или PDF. Мы подставим его в сообщение оператору.</p>
+        <form id="request-support-form">
+          <label for="request-support-code"><span data-en="Request code">Код заявки</span>
+            <input id="request-support-code" type="text" placeholder="R-0000000000" maxlength="24"
+              autocomplete="off" autocapitalize="characters" spellcheck="false" required>
+          </label>
+          <label for="request-support-channel"><span id="request-support-channel-label" data-en="Messenger">Мессенджер</span>
+            <select id="request-support-channel" aria-labelledby="request-support-channel-label">
+              <option value="telegram">Telegram</option>
+              <option value="whatsapp">WhatsApp</option>
+            </select>
+          </label>
+          <button class="action forest" type="submit" data-en="Contact the rental team">Связаться с оператором</button>
+        </form>
+        <a class="back-to-catalogue" href="/rent/" data-edition-link data-en="Back to the catalogue">Вернуться в каталог</a>
+      </div>
+    </section>
+    <header class="page-title site-hero">
       <div class="title-type">
         <h1><span data-en="Motorbike rental">Аренда байков</span> <span data-en="in&#160;Pattaya">в&#160;Паттайе</span></h1>
       </div>
-      <div class="title-photo" aria-hidden="true"><img src="/rent/api/photo?cover=pattaya" alt="" width="1440" height="810" fetchpriority="high"></div>
+      <div class="title-photo" aria-hidden="true"><img src="/rent/api/photo?cover=mt07" alt="" width="1280" height="960" fetchpriority="high"></div>
     </header>
     <section class="catalog" id="guest-unavailable" role="alert" hidden>
       <h2 data-en="This guest link is no longer available">Гостевая ссылка недействительна</h2>
       <p data-en="Ask the person who sent you the link for a new invitation.">Попросите новую ссылку у того, кто вас пригласил.</p>
     </section>
     <div class="book" id="dates">
-      <section class="itinerary" aria-label="Даты аренды" data-en-label="Rental dates">
-        <div class="book-head">
-          <h2 id="dates-title" data-en="Rental dates">Даты аренды</h2>
-          
-        </div>
-        <button type="button" id="dates-toggle" aria-controls="date-controls" aria-expanded="true">
-          <span class="date-summary"><span data-en="Rental dates">Даты аренды</span><strong id="selected-period"></strong></span>
-          <span id="dates-toggle-action">Свернуть</span>
-        </button>
-        <div id="date-controls">
-          <form id="search">
-            <label for="start"><span data-en="Pick-up">Получение</span><input type="date" id="start" required></label>
-            <label for="end"><span data-en="Return">Возврат</span><input type="date" id="end" required></label>
-            <button class="action forest" type="submit" data-en="Find a bike">Найти байк</button>
-          </form>
-          <button type="button" id="clear-dates" data-en="Clear dates" hidden>Сбросить даты</button>
-          <p class="date-note" data-en="Pick-up and return days are included in the rental.">Дни получения и возврата входят в аренду.</p>
-          <p id="date-message" role="alert" hidden></p>
-        </div>
-      </section>
       <div class="collection">
+        <div class="rental-entry-point">
+          <button type="button" id="calculator-open" class="action forest" aria-controls="rent-calculator" aria-expanded="false">Рассчитать аренду</button>
+          <div id="calculator-home">
+            <section id="rent-calculator" class="rent-calculator" aria-labelledby="calculator-title" hidden>
+              <h2 id="calculator-title" tabindex="-1" data-en="Rental calculator">Расчёт аренды</h2>
+              <form id="search" novalidate>
+                <div class="calculator-inputs">
+                  <label for="calculator-bike"><span data-en="Bike">Байк</span><select id="calculator-bike"></select></label>
+                  <label for="calculator-days"><span data-en="Days">Дней</span><input type="number" id="calculator-days" value="1" min="1" max="367" step="1" inputmode="numeric"></label>
+                </div>
+                <div class="calculator-presets" role="group" aria-label="Срок аренды" data-en-label="Rental duration">
+                  <button type="button" data-days="1" data-en="1 day" aria-pressed="true">1 день</button>
+                  <button type="button" data-days="3" data-en="3 days" aria-pressed="false">3 дня</button>
+                  <button type="button" data-days="7" data-en="Week" aria-pressed="false">Неделя</button>
+                  <button type="button" data-days="30" data-en="Month" aria-pressed="false">Месяц</button>
+                </div>
+                <div class="calculator-dates">
+                  <label for="start"><span data-en="Pick-up">Получение</span><input type="date" id="start" required></label>
+                  <label for="end"><span data-en="Return">Возврат</span><input type="date" id="end" required></label>
+                </div>
+                <div class="calculator-date-note">
+                  <p class="date-note" data-en="Pick-up and return dates both count.">День получения и день возврата входят в срок.</p>
+                  <button type="button" id="clear-dates" data-en="Clear dates" hidden>Сбросить</button>
+                </div>
+                <dl id="calculator-total" class="prices" aria-live="polite"></dl>
+                <p id="short-delivery" class="date-note" data-en="* Bike rentals under three days include round-trip delivery in Pattaya for ฿300." hidden>* При аренде байка меньше трёх суток в расчёт включены 300 ฿ за доставку в обе стороны по Паттайе.</p>
+                <div id="calculator-month-offer" class="calculator-month-offer" hidden>
+                  <p id="calculator-month-price"></p>
+                  <button type="button" id="calculator-use-month" class="action select-bike" data-en="Choose 30 days">Выбрать 30 дней</button>
+                </div>
+                <p id="calculator-status" role="status" hidden></p>
+                <details class="calculator-budget" id="calculator-budget">
+                  <summary data-en="Find a bike by budget">Подобрать по бюджету</summary>
+                  <div class="calculator-inputs budget-inputs">
+                    <label for="budget-days"><span data-en="Rental days">Дней аренды</span><input type="number" id="budget-days" min="1" max="367" step="1" inputmode="numeric" placeholder="7"></label>
+                    <label for="budget-limit"><span data-en="Budget for the whole stay, ฿">Бюджет на весь срок, ฿</span><input type="number" id="budget-limit" min="1" max="1000000" step="1" inputmode="numeric" placeholder="7000" aria-describedby="budget-note"></label>
+                  </div>
+                  <p class="date-note" id="budget-note" data-en="The refundable deposit is separate. Check dates for availability.">Возвратный залог отдельно. Наличие проверяется по датам.</p>
+                  <p class="date-note" id="budget-status" role="status" hidden></p>
+                  <ul id="budget-matches" class="budget-matches"></ul>
+                </details>
+                <p id="date-message" role="alert" hidden></p>
+                <p id="calculator-availability" role="status" hidden></p>
+                <button type="submit" id="calculator-check" class="action forest">Проверить даты</button>
+                <div id="calculator-booking"></div>
+              </form>
+            </section>
+          </div>
+        </div>
         <div id="search-status" class="search-status" role="status" aria-live="polite" aria-atomic="true"></div>
         <button id="retry-browse" type="button" class="action select-bike" data-en="Retry loading bikes" hidden>Повторить загрузку байков</button>
         <section id="result" class="catalog" aria-labelledby="result-title" hidden>
           <div class="catalog-head">
-            <div class="result-label"><h2 id="result-title" data-en="Our bikes">Наши байки</h2><span id="result-count" aria-hidden="true"></span></div>
+            <div class="result-label"><h2 id="result-title" tabindex="-1" data-en="Catalogue">Каталог</h2><span id="result-count" aria-hidden="true"></span></div>
             <p id="period" class="period"></p>
           </div>
           <p id="demo-label" class="access-label" data-en="Demo catalogue · sample bikes, dates and rates" hidden>Демонстрационный каталог · тестовые байки, даты и цены</p>
           <p id="pilot-note" class="access-label" hidden></p>
-          <label id="size-filter" for="bike-size" hidden>
-            <span data-en="Bike size">Размер байка</span>
-            <select id="bike-size" aria-controls="cards"></select>
-          </label>
+          <div id="category-buttons" class="catalog-categories" role="group" aria-label="Категории каталога" data-en-label="Catalogue categories" hidden>
+            <button type="button" data-category="" aria-controls="cards" aria-pressed="true" data-en="All">Все</button>
+            <button type="button" data-category="small" aria-controls="cards" aria-pressed="false" data-en="Small bikes">Маленькие байки</button>
+            <button type="button" data-category="medium" aria-controls="cards" aria-pressed="false" data-en="Mid-size bikes">Средние байки</button>
+            <button type="button" data-category="large" aria-controls="cards" aria-pressed="false" data-en="Large bikes">Большие байки</button>
+            <button type="button" data-category="car" aria-controls="cards" aria-pressed="false" data-en="Cars">Машины</button>
+          </div>
           <p id="catalog-note" class="catalog-note" hidden></p>
           <div id="cards" class="cards"></div>
-          <a id="all-bikes" class="action select-bike" data-en="View all bikes" hidden>Посмотреть все байки</a>
+          <div id="calculator-details"></div>
+          <a id="all-bikes" class="action select-bike" data-en="Back to the catalogue" hidden>Весь каталог</a>
           <details id="garage-stock" hidden>
             <summary>
               <span data-en="Bikes in your garage">Байки из гаража</span>
@@ -101,21 +159,39 @@
             <dl id="inquiry-prices" class="prices"></dl>
             <form id="inquiry-form">
               <label for="inquiry-name"><span data-en="Your name">Ваше имя</span><input id="inquiry-name" type="text" autocomplete="given-name" required maxlength="60"></label>
-              <label for="inquiry-contact"><span data-en="Phone or Telegram">Телефон или Telegram</span><input id="inquiry-contact" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" required maxlength="100"></label>
+              <label for="inquiry-channel"><span data-en="Preferred contact method">Удобный способ связи</span>
+                <select id="inquiry-channel" required>
+                  <option value="" disabled selected data-en="Choose a contact method">Выберите способ связи</option>
+                  <option value="telegram">Telegram</option>
+                  <option value="whatsapp">WhatsApp</option>
+                  <option value="phone" data-en="Phone call">Звонок</option>
+                </select>
+              </label>
+              <label for="inquiry-contact" class="inquiry-hotel"><span id="inquiry-contact-label">Ваш контакт (зависит от способа связи)</span><input id="inquiry-contact" type="text" autocomplete="off" autocapitalize="none" spellcheck="false" required maxlength="100"></label>
+              <label for="inquiry-hotel" class="inquiry-hotel"><span data-en="Hotel or address (optional)">Отель или адрес (необязательно)</span><input id="inquiry-hotel" type="text" autocomplete="off" maxlength="120"></label>
               <p id="inquiry-explanation">Прокат свяжется с вами, чтобы согласовать выдачу и подтвердить бронь.</p>
               <button type="submit" id="inquiry-send" class="action forest">Отправить заявку</button>
             </form>
-            <div id="booking-chats" class="booking-chats" hidden>
-              <a data-chat="https://wa.me/66813263930" class="action select-bike" target="_blank" rel="noopener noreferrer">WhatsApp</a>
-              <a data-chat="https://t.me/Ananas_Rent_Co" class="action select-bike" target="_blank" rel="noopener noreferrer">Telegram</a>
-            </div>
             <p id="inquiry-status" role="status" aria-live="polite" aria-atomic="true"></p>
             <div id="receipt-tools" hidden>
-              <button type="button" id="copy-reference" class="action forest" data-en="Copy reference">Скопировать номер</button>
-              <input id="receipt-number" type="text" readonly hidden aria-label="Номер обращения" data-en-label="Inquiry reference">
+              <div class="receipt-reference">
+                <div>
+                  <span data-en="Request code">Код заявки</span>
+                  <strong id="receipt-code"></strong>
+                </div>
+                <button type="button" id="copy-reference" class="action select-bike" data-en="Copy code">Копировать код</button>
+              </div>
+              <p class="receipt-help" data-en="Save the code or take a screenshot. The rental team can find your request by this code.">Сохраните код или сделайте скриншот. По коду оператор найдёт вашу заявку.</p>
+              <input id="receipt-number" type="text" readonly hidden aria-label="Код заявки" data-en-label="Request code">
               <span id="receipt-feedback" role="status"></span>
+              <a id="receipt-pdf" class="action forest" target="_blank" rel="noopener noreferrer" hidden data-en="Save as PDF">Сохранить как PDF</a>
+              <button type="button" id="receipt-pdf-retry" class="action select-bike" hidden data-en="Prepare PDF again">Подготовить PDF ещё раз</button>
             </div>
-            <button type="button" id="inquiry-another" class="action select-bike" data-en="New inquiry for these dates" hidden>Новая заявка на эти даты</button>
+            <div id="booking-chats" class="booking-chats" hidden>
+              <a data-chat="https://wa.me/66813263930" data-channel="whatsapp" class="action select-bike" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+              <a data-chat="https://t.me/Ananas_Rent_Co" data-channel="telegram" class="action select-bike" target="_blank" rel="noopener noreferrer">Telegram</a>
+            </div>
+            <a id="other-request-link" class="inquiry-link" href="/rent/?view=request" hidden>Связаться по другому коду</a>
             <button type="button" id="inquiry-close" class="inquiry-link">Вернуться к байкам</button>
           </div>
         </section>
@@ -132,166 +208,35 @@
         <noscript>Для проверки дат включите JavaScript в браузере. Enable JavaScript to check rental dates.</noscript>
       </div>
     </div>
-    <section class="fine" id="how">
-      <h2 data-en="Rental terms">Условия проката</h2>
-      <details id="roadside-help">
-        <summary data-en="Where can I ride and get help?">Куда можно ездить и где помогут с байком?</summary>
-        <p data-en="In Pattaya we can help promptly if you have trouble with the bike. Use the contact in your booking confirmation and send us your map location. You can ride to other regions of Thailand too. Outside Pattaya we can’t guarantee a quick call-out.">В Паттайе мы можем оперативно помочь с байком. Если возникла проблема, свяжитесь с нами по контакту из подтверждения брони и пришлите точку на карте. В другие регионы Таиланда тоже можно ездить. За пределами Паттайи оперативный выезд к вам гарантировать не можем.</p>
-      </details>
-      <details>
-        <summary data-en="How booking works">Как проходит бронирование</summary>
-        <p data-en="Save your selected model and dates. The rental team will agree the pick-up time, final price and deposit with you. Your booking is confirmed by the owner.">Сохраните выбранную модель и даты. Перед оформлением прокат уточнит время выдачи, окончательную стоимость и залог. Бронь появляется после подтверждения владельцем.</p>
-      </details>
-      <p id="access-note" data-en="You can copy the dates and price from your selection.">Выбранные даты и стоимость можно скопировать в подборе.</p>
-    </section>
-    <section class="ride-guide" id="rides" aria-labelledby="rides-title">
-      <header class="guide-head">
-        <h2 id="rides-title" data-en="Rides around Pattaya">Куда съездить на байке</h2>
-        <p data-en="From a Harley workshop to the coast at Ang Sila. Pick a ride and open any stop in Google Maps.">От мастерской Harley до моря в Анг-Сила. Выберите маршрут и откройте нужную остановку в Google Maps.</p>
-      </header>
-      <div class="ride-list">
-        <details class="ride ride-city">
-          <summary><span class="ride-mark" aria-hidden="true"></span><span class="ride-label"><strong data-en="Bay views and Naklua seafood">Панорама бухты и рынок Наклыа</strong><small data-en="Pratumnak · Naklua">Пратамнак · Наклыа</small></span></summary>
-          <div class="ride-body">
-            <p data-en="A first ride through town. Start on the hill between Jomtien and South Pattaya, then head up to old Naklua for lunch.">Для первого знакомства с городом. Начните на холме между Джомтьеном и Южной Паттайей, затем отправляйтесь за обедом в старую Наклыа.</p>
-            <ol>
-              <li>
-                <h3 data-en="Phra Tamnak Viewpoint">Смотровая Пратамнак</h3>
-                <p data-en="From the hilltop you can see the full curve of Pattaya Beach. The lookout is above Bali Hai Pier.">С площадки видна вся дуга пляжа Паттайи. Снимайте бухту сверху, а не у причала Бали Хай внизу.</p>
-                <div class="stop-links">
-                  <a class="map-pin" href="https://www.google.com/maps/search/?api=1&amp;query=Pattaya%20View%20Point%2C%20Khao%20Phra%20Tamnak%2C%20Pattaya%2C%20Chon%20Buri" target="_blank" rel="noopener noreferrer" aria-label="Смотровая Пратамнак в Google Maps" data-en-label="Phra Tamnak Viewpoint on Google Maps" data-en="Map pin">На карте</a>
-                  <a class="stop-info" href="https://www.tourismthailand.org/Attraction/phra-tamnak-mountain-viewpoint" target="_blank" rel="noopener noreferrer" aria-label="Информация о месте Смотровая Пратамнак" data-en-label="Visitor information for Phra Tamnak Viewpoint" data-en="Visitor info">О месте</a>
-                </div>
-              </li>
-              <li>
-                <h3 data-en="Lan Pho Na Kluea Market">Рыбный рынок Лан Пхо</h3>
-                <p data-en="Pick out prawns or squid at the seafood stalls. Nearby cooks will steam or grill your purchase. Ask about the cooking charge when you order.">Выберите креветки или кальмара у прилавка. Рядом готовят улов на пару или на гриле, цену за приготовление уточните при заказе.</p>
-                <div class="stop-links">
-                  <a class="map-pin" href="https://www.google.com/maps/search/?api=1&amp;query=Lan%20Pho%20Na%20Kluea%20Market%2C%20Naklua%2C%20Pattaya%2C%20Chon%20Buri" target="_blank" rel="noopener noreferrer" aria-label="Рыбный рынок Лан Пхо в Google Maps" data-en-label="Lan Pho Na Kluea Market on Google Maps" data-en="Map pin">На карте</a>
-                  <a class="stop-info" href="https://smartdastaapp.dasta.or.th/place/16?lang=en" target="_blank" rel="noopener noreferrer" aria-label="Информация о месте Рыбный рынок Лан Пхо" data-en-label="Visitor information for Lan Pho Na Kluea Market" data-en="Visitor info">О месте</a>
-                </div>
-              </li>
-            </ol>
-            <a class="action route-link" href="https://www.google.com/maps/dir/?api=1&amp;origin=Pattaya%20View%20Point%2C%20Khao%20Phra%20Tamnak%2C%20Pattaya%2C%20Chon%20Buri&amp;destination=Lan%20Pho%20Na%20Kluea%20Market%2C%20Naklua%2C%20Pattaya%2C%20Chon%20Buri&amp;travelmode=two-wheeler" target="_blank" rel="noopener noreferrer" aria-label="Маршрут в Google Maps · Панорама бухты и рынок Наклыа" data-en-label="Bay views and Naklua seafood route on Google Maps" data-en="Route in Google Maps">Маршрут в Google Maps</a>
-          </div>
-        </details>
-        <details class="ride ride-metal">
-          <summary><span class="ride-mark" aria-hidden="true"></span><span class="ride-label"><strong data-en="Custom Harleys and British classics">Кастомные Harley и британская классика</strong><small data-en="Sukhumvit · Sattahip">Сукхумвит · Саттахип</small></span></summary>
-          <div class="ride-body">
-            <p data-en="Pair a workshop visit with lunch by a canal. Check both stops before setting off. The café normally opens Wednesday through Sunday.">Совместите визит в мастерскую с обедом у канала. Выберите день, когда открыты оба места: кафе обычно работает со среды по воскресенье.</p>
-            <ol>
-              <li>
-                <h3 data-en="Route 66 Motorcycles">Мастерская Route 66 Motorcycles</h3>
-                <p data-en="This workshop at 653 Moo 12 on Sukhumvit works on custom Harley-Davidsons. Contact the shop ahead if you want to see a particular build.">На Сукхумвите, 653 Moo 12, работают с кастомными Harley-Davidson. Если интересует конкретная сборка, напишите в мастерскую до поездки.</p>
-                <div class="stop-links">
-                  <a class="map-pin" href="https://www.google.com/maps/search/?api=1&amp;query=Route%2066%20Motorcycles%2C%20653%20Moo%2012%20Sukhumvit%20Road%2C%20Nong%20Prue%2C%20Pattaya%2C%20Thailand" target="_blank" rel="noopener noreferrer" aria-label="Мастерская Route 66 Motorcycles в Google Maps" data-en-label="Route 66 Motorcycles on Google Maps" data-en="Map pin">На карте</a>
-                  <a class="stop-info" href="https://route66thailand.com/location/" target="_blank" rel="noopener noreferrer" aria-label="Информация о месте Мастерская Route 66 Motorcycles" data-en-label="Visitor information for Route 66 Motorcycles" data-en="Visitor info">О месте</a>
-                </div>
-              </li>
-              <li>
-                <h3 data-en="The Bikers Café">The Bikers Café</h3>
-                <p data-en="Look inside for a BSA B31, a Triumph T110 and a steel chopper sculpture. After lunch, walk down to the garden by the canal.">Загляните в зал ради BSA B31, Triumph T110 и скульптуры чоппера из стали. После обеда спуститесь к саду у канала.</p>
-                <div class="stop-links">
-                  <a class="map-pin" href="https://www.google.com/maps/search/?api=1&amp;query=12.6779807%2C100.9590293" target="_blank" rel="noopener noreferrer" aria-label="The Bikers Café в Google Maps" data-en-label="The Bikers Café on Google Maps" data-en="Map pin">На карте</a>
-                  <a class="stop-info" href="https://bikers-cafe.com/visit-us" target="_blank" rel="noopener noreferrer" aria-label="Информация о месте The Bikers Café" data-en-label="Visitor information for The Bikers Café" data-en="Visitor info">О месте</a>
-                </div>
-              </li>
-            </ol>
-            <a class="action route-link" href="https://www.google.com/maps/dir/?api=1&amp;origin=Route%2066%20Motorcycles%2C%20653%20Moo%2012%20Sukhumvit%20Road%2C%20Nong%20Prue%2C%20Pattaya%2C%20Thailand&amp;destination=12.6779807%2C100.9590293&amp;travelmode=two-wheeler" target="_blank" rel="noopener noreferrer" aria-label="Маршрут в Google Maps · Кастомные Harley и британская классика" data-en-label="Custom Harleys and British classics route on Google Maps" data-en="Route in Google Maps">Маршрут в Google Maps</a>
-          </div>
-        </details>
-        <details class="ride ride-coast">
-          <summary><span class="ride-mark" aria-hidden="true"></span><span class="ride-label"><strong data-en="The lighthouse and southern beaches">Маяк и пляжи южного берега</strong><small data-en="Ban Amphur · Bang Saray">Бан Ампхур · Банг Сарай</small></span></summary>
-          <div class="ride-body">
-            <p data-en="Two stops to stretch your legs by the water. See where the fishing canal meets the sea, then spend the rest of the day on the beach.">Поездка с двумя пешими остановками у воды. Сначала посмотрите, как рыбацкий канал выходит в море, затем проведите остаток дня на пляже.</p>
-            <ol>
-              <li>
-                <h3 data-en="Ban Amphur Beach">Пляж Бан Ампхур</h3>
-                <p data-en="Turn towards the shore at Soi Na Jomtien 32. Leave the bike by the beach and walk towards the lighthouse and wind turbine at the canal.">Сверните к берегу у Soi Na Jomtien 32. Оставьте байк у пляжа и пройдитесь в сторону маяка и ветряка у канала.</p>
-                <div class="stop-links">
-                  <a class="map-pin" href="https://www.google.com/maps/search/?api=1&amp;query=Ban%20Amphur%20Beach%2C%20Na%20Chom%20Thian%2C%20Sattahip%2C%20Chon%20Buri" target="_blank" rel="noopener noreferrer" aria-label="Пляж Бан Ампхур в Google Maps" data-en-label="Ban Amphur Beach on Google Maps" data-en="Map pin">На карте</a>
-                  <a class="stop-info" href="https://www.dasta.or.th/th/article/4452" target="_blank" rel="noopener noreferrer" aria-label="Информация о месте Пляж Бан Ампхур" data-en-label="Visitor information for Ban Amphur Beach" data-en="Visitor info">О месте</a>
-                </div>
-              </li>
-              <li>
-                <h3 data-en="Bang Saray Beach">Пляж Банг Сарай</h3>
-                <p data-en="Finish on the shore of a fishing village. This is the stop for a walk along the beach or a swim after the ride.">Финиш на берегу рыбацкого посёлка. Выбирайте эту остановку, если после дороги хочется пройтись вдоль моря или искупаться.</p>
-                <div class="stop-links">
-                  <a class="map-pin" href="https://www.google.com/maps/search/?api=1&amp;query=Bang%20Saray%20Beach%2C%20Bang%20Sare%2C%20Sattahip%2C%20Chon%20Buri" target="_blank" rel="noopener noreferrer" aria-label="Пляж Банг Сарай в Google Maps" data-en-label="Bang Saray Beach on Google Maps" data-en="Map pin">На карте</a>
-                  <a class="stop-info" href="https://thailand.go.th/public/visit-thailand-detail/essential-tips-for-a-safe-and-enjoyable-summer-vacation-in-thailand" target="_blank" rel="noopener noreferrer" aria-label="Информация о месте Пляж Банг Сарай" data-en-label="Visitor information for Bang Saray Beach" data-en="Visitor info">О месте</a>
-                </div>
-              </li>
-            </ol>
-            <a class="action route-link" href="https://www.google.com/maps/dir/?api=1&amp;origin=Ban%20Amphur%20Beach%2C%20Na%20Chom%20Thian%2C%20Sattahip%2C%20Chon%20Buri&amp;destination=Bang%20Saray%20Beach%2C%20Bang%20Sare%2C%20Sattahip%2C%20Chon%20Buri&amp;travelmode=two-wheeler" target="_blank" rel="noopener noreferrer" aria-label="Маршрут в Google Maps · Маяк и пляжи южного берега" data-en-label="The lighthouse and southern beaches route on Google Maps" data-en="Route in Google Maps">Маршрут в Google Maps</a>
-          </div>
-        </details>
-        <details class="ride ride-hills">
-          <summary><span class="ride-mark" aria-hidden="true"></span><span class="ride-label"><strong data-en="Lakeside pavilions and Buddha Mountain">Павильоны у воды и Будда на скале</strong><small data-en="Huai Yai · Khao Chi Chan">Хуай Яй · Кхао Чи Чан</small></span></summary>
-          <div class="ride-body">
-            <p data-en="Leave time to walk around the monastery. Buddha Mountain is about 6 km farther on. On Saturdays, add the market as a separate stop on the way back.">Отведите время на пешую прогулку по монастырю. От него до скалы около 6 км. Субботний рынок удобно добавить отдельно на обратном пути.</p>
-            <ol>
-              <li>
-                <h3 data-en="Wat Yansangwararam">Монастырь Ват Ян</h3>
-                <p data-en="Start with the pavilions by the water. Cover your shoulders and knees for the temple halls and leave your shoes at the entrance.">Начните с павильонов у воды. Для входа в храмовые залы закройте плечи и колени, обувь оставьте у входа.</p>
-                <div class="stop-links">
-                  <a class="map-pin" href="https://www.google.com/maps/search/?api=1&amp;query=12.790200%2C100.959167" target="_blank" rel="noopener noreferrer" aria-label="Монастырь Ват Ян в Google Maps" data-en-label="Wat Yansangwararam on Google Maps" data-en="Map pin">На карте</a>
-                  <a class="stop-info" href="https://www.tourismthailand.org/Attraction/wat-yanasangwararam-woramahawihan" target="_blank" rel="noopener noreferrer" aria-label="Информация о месте Монастырь Ват Ян" data-en-label="Visitor information for Wat Yansangwararam" data-en="Visitor info">О месте</a>
-                </div>
-              </li>
-              <li>
-                <h3 data-en="Khao Chi Chan Buddha Mountain">Гора Кхао Чи Чан</h3>
-                <p data-en="Park and walk to the viewing area at the foot of the cliff. From here you can fit the whole gold Buddha outline in a photo.">Оставьте байк на парковке и подойдите к площадке у подножия. Отсюда золотой контур Будды целиком помещается в кадр.</p>
-                <div class="stop-links">
-                  <a class="map-pin" href="https://www.google.com/maps/search/?api=1&amp;query=Khao%20Chi%20Chan%20Buddha%20Mountain%2C%20Na%20Chom%20Thian%2C%20Sattahip" target="_blank" rel="noopener noreferrer" aria-label="Гора Кхао Чи Чан в Google Maps" data-en-label="Khao Chi Chan Buddha Mountain on Google Maps" data-en="Map pin">На карте</a>
-                  <a class="stop-info" href="https://www.dmr.go.th/เขาชีจรรย์/" target="_blank" rel="noopener noreferrer" aria-label="Информация о месте Гора Кхао Чи Чан" data-en-label="Visitor information for Khao Chi Chan Buddha Mountain" data-en="Visitor info">О месте</a>
-                </div>
-              </li>
-              <li>
-                <h3 data-en="Saturday detour · Chak Ngaeo Market">По субботам · рынок Чак Нгэу</h3>
-                <p data-en="Visit on Saturday afternoon and walk between the old wooden shophouses. Try steamed rice noodle rolls or fried crab rolls.">Во второй половине дня пройдите между старыми деревянными лавками. Попробуйте паровые рулеты из рисовой лапши или жареные крабовые рулетики.</p>
-                <div class="stop-links">
-                  <a class="map-pin" href="https://www.google.com/maps/search/?api=1&amp;query=12.8324428%2C100.9662055" target="_blank" rel="noopener noreferrer" aria-label="По субботам · рынок Чак Нгэу в Google Maps" data-en-label="Saturday detour · Chak Ngaeo Market on Google Maps" data-en="Map pin">На карте</a>
-                  <a class="stop-info" href="https://www.dasta.or.th/en/article/352" target="_blank" rel="noopener noreferrer" aria-label="Информация о месте По субботам · рынок Чак Нгэу" data-en-label="Visitor information for Saturday detour · Chak Ngaeo Market" data-en="Visitor info">О месте</a>
-                </div>
-              </li>
-            </ol>
-            <a class="action route-link" href="https://www.google.com/maps/dir/?api=1&amp;origin=12.790200%2C100.959167&amp;destination=Khao%20Chi%20Chan%20Buddha%20Mountain%2C%20Na%20Chom%20Thian%2C%20Sattahip&amp;travelmode=two-wheeler" target="_blank" rel="noopener noreferrer" aria-label="Маршрут в Google Maps · Павильоны у воды и Будда на скале" data-en-label="Lakeside pavilions and Buddha Mountain route on Google Maps" data-en="Route in Google Maps">Маршрут в Google Maps</a>
-          </div>
-        </details>
-        <details class="ride ride-north">
-          <summary><span class="ride-mark" aria-hidden="true"></span><span class="ride-label"><strong data-en="Bang Saen and the fishing town of Ang Sila">Бангсэн и рыбацкий Анг-Сила</strong><small data-en="Bang Saen · Khao Sam Muk · Ang Sila">Бангсэн · Кхао Сам Мук · Анг-Сила</small></span></summary>
-          <div class="ride-body">
-            <p data-en="The farthest of these rides. Allow a day with stops. For sunset at the viewpoint, visit the market first and double back to the hill.">Самая дальняя из этих поездок. Заложите день с остановками. Если хотите встретить закат на смотровой, сначала заезжайте на рынок и возвращайтесь к холму.</p>
-            <ol>
-              <li>
-                <h3 data-en="Bang Saen Beach">Пляж Бангсэн</h3>
-                <p data-en="Start on Bang Saen Sai 1, the beachfront road. Pull in for your first seaside break after the ride from Pattaya.">Начните с набережной Bang Saen Sai 1. Здесь удобно сделать первую остановку у моря после дороги из Паттайи.</p>
-                <div class="stop-links">
-                  <a class="map-pin" href="https://www.google.com/maps/search/?api=1&amp;query=Bang%20Saen%20Beach%2C%20Bang%20Saen%20Sai%201%20Road%2C%20Saen%20Suk%2C%20Chon%20Buri" target="_blank" rel="noopener noreferrer" aria-label="Пляж Бангсэн в Google Maps" data-en-label="Bang Saen Beach on Google Maps" data-en="Map pin">На карте</a>
-                  <a class="stop-info" href="https://www.saensukcity.go.th/en/attractions.html" target="_blank" rel="noopener noreferrer" aria-label="Информация о месте Пляж Бангсэн" data-en-label="Visitor information for Bang Saen Beach" data-en="Visitor info">О месте</a>
-                </div>
-              </li>
-              <li>
-                <h3 data-en="Khao Sam Muk Viewpoint">Смотровая Кхао Сам Мук</h3>
-                <p data-en="Look for the tunnel of letters spelling Bangsaen Kaosammuk. The walkway along the hillside looks out over the water.">Ищите тоннель из букв Bangsaen Kaosammuk. Вдоль склона идёт прогулочная дорожка с видом на воду.</p>
-                <div class="stop-links">
-                  <a class="map-pin" href="https://www.google.com/maps/search/?api=1&amp;query=Bangsaen%20Kaosammuk%20Viewpoint%2C%20Saen%20Suk%2C%20Chon%20Buri" target="_blank" rel="noopener noreferrer" aria-label="Смотровая Кхао Сам Мук в Google Maps" data-en-label="Khao Sam Muk Viewpoint on Google Maps" data-en="Map pin">На карте</a>
-                  <a class="stop-info" href="https://www.saensukcity.go.th/en/attractions.html" target="_blank" rel="noopener noreferrer" aria-label="Информация о месте Смотровая Кхао Сам Мук" data-en-label="Visitor information for Khao Sam Muk Viewpoint" data-en="Visitor info">О месте</a>
-                </div>
-              </li>
-              <li>
-                <h3 data-en="Ang Sila Old Market">Старый рынок Анг-Сила</h3>
-                <p data-en="Ang Sila is known for its granite mortars. Browse the stoneware stalls and try hor mok, a steamed fish custard served in banana leaf.">Место известно гранитными ступками. Пройдите мимо лавок камнерезов и попробуйте местный хормок — рыбное суфле в банановом листе.</p>
-                <div class="stop-links">
-                  <a class="map-pin" href="https://www.google.com/maps/search/?api=1&amp;query=Ang%20Sila%20133%20Years%20Old%20Market%2C%20Ang%20Sila%2C%20Chon%20Buri" target="_blank" rel="noopener noreferrer" aria-label="Старый рынок Анг-Сила в Google Maps" data-en-label="Ang Sila Old Market on Google Maps" data-en="Map pin">На карте</a>
-                  <a class="stop-info" href="https://www.thailandtourismdirectory.go.th/en/attraction/2328" target="_blank" rel="noopener noreferrer" aria-label="Информация о месте Старый рынок Анг-Сила" data-en-label="Visitor information for Ang Sila Old Market" data-en="Visitor info">О месте</a>
-                </div>
-              </li>
-            </ol>
-            <a class="action route-link" href="https://www.google.com/maps/dir/?api=1&amp;origin=Bang%20Saen%20Beach%2C%20Bang%20Saen%20Sai%201%20Road%2C%20Saen%20Suk%2C%20Chon%20Buri&amp;destination=Ang%20Sila%20133%20Years%20Old%20Market%2C%20Ang%20Sila%2C%20Chon%20Buri&amp;waypoints=Bangsaen%20Kaosammuk%20Viewpoint%2C%20Saen%20Suk%2C%20Chon%20Buri&amp;travelmode=two-wheeler" target="_blank" rel="noopener noreferrer" aria-label="Маршрут в Google Maps · Бангсэн и рыбацкий Анг-Сила" data-en-label="Bang Saen and the fishing town of Ang Sila route on Google Maps" data-en="Route in Google Maps">Маршрут в Google Maps</a>
-          </div>
-        </details>
+    <section class="fine" id="how" aria-labelledby="how-title">
+      <h2 id="how-title" data-en="Rental terms at a glance">Коротко об условиях</h2>
+      <div class="terms-summary">
+        <article>
+          <h3><a href="/rent/?page=terms#booking" data-edition-link data-en="Booking and payment">Бронь и оплата</a></h3>
+          <p data-en="Send your dates and chosen vehicle. We’ll confirm availability, the price and deposit.">Отправьте даты и выбранный байк или машину. Подтвердим наличие, цену и залог.</p>
+        </article>
+        <article>
+          <h3><a href="/rent/?page=terms#delivery" data-edition-link data-en="Delivery">Доставка</a></h3>
+          <p data-en="For bike rentals under three days, round-trip delivery in Pattaya adds ฿300 to your rental estimate.">При аренде байка меньше трёх суток доставка в обе стороны по Паттайе входит в расчёт и стоит 300 ฿.</p>
+        </article>
+        <article>
+          <h3><a href="/rent/?page=terms#pickup" data-edition-link data-en="Documents and pick-up">Документы и выдача</a></h3>
+          <p data-en="Bring your passport and a motorcycle licence valid in Thailand.">Возьмите паспорт и мотоправа, действующие в Таиланде.</p>
+        </article>
+        <article id="roadside-help">
+          <h3><a href="/rent/?page=terms#support" data-edition-link data-en="Rides and roadside help">Поездки и помощь</a></h3>
+          <p data-en="We can help promptly in Pattaya. Tell us your route if you plan to ride out of town.">В Паттайе поможем оперативно. Перед выездом из города сообщите маршрут.</p>
+        </article>
+        <article>
+          <h3><a href="/rent/?page=terms#return" data-edition-link data-en="Fuel and returns">Топливо и возврат</a></h3>
+          <p data-en="Return the bike on time with the agreed fuel level. If you’ll be late, message us in advance.">Верните байк вовремя и с согласованным уровнем топлива. Если опаздываете, напишите заранее.</p>
+        </article>
+        <article id="rides">
+          <h3><a href="/rent/?page=rides" data-edition-link data-en="Where to ride">Куда съездить</a></h3>
+          <p data-en="Six rides around Pattaya and the coast, with stops on Google Maps.">Шесть поездок по Паттайе и побережью с остановками на Google Maps.</p>
+        </article>
       </div>
+      <p id="access-note" data-en="You can copy the dates and price from your selection." hidden>Выбранные даты и стоимость можно скопировать в подборе.</p>
     </section>
   </main>
   <template id="adv-cover"><img src="/rent-public-adv.jpg" alt=""></template>
