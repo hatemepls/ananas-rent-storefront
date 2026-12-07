@@ -22,7 +22,7 @@ node --version
 Скачайте проект и перейдите в его папку:
 
 ```sh
-git clone https://github.com/KapustaKapusta/ananas-rent-storefront.git
+git clone https://github.com/hatemepls/ananas-rent-storefront.git
 cd ananas-rent-storefront
 ```
 
@@ -263,7 +263,7 @@ git push origin main
 
 ## 9. Просмотр через GitHub Codespaces
 
-1. Откройте [Codespaces для этого репозитория](https://codespaces.new/KapustaKapusta/ananas-rent-storefront).
+1. Откройте [Codespaces для этого репозитория](https://codespaces.new/hatemepls/ananas-rent-storefront).
 2. Создайте среду из ветки `main`.
 3. Дождитесь запуска проекта и откройте порт **4173** на вкладке **Ports**.
 4. После просмотра остановите Codespace, чтобы не расходовать квоту.
