@@ -1,0 +1,391 @@
+/* Branded rental listing: gallery, details, full-width calendar and calculator. */
+body[data-site-pilot="public"].listing-view .cards {
+  grid-template-columns: minmax(0, 1fr);
+  grid-auto-flow: row;
+  grid-auto-columns: auto;
+  overflow: visible;
+}
+body[data-site-pilot="public"].listing-view .site-hero,
+body[data-site-pilot="public"].listing-view .catalog-head,
+body[data-site-pilot="public"].listing-view .saved-request-link,
+body[data-site-pilot="public"].listing-view .rental-entry-point { display: none; }
+body[data-site-pilot="public"].listing-view .site-hero ~ .book { margin-top: 24px; }
+body[data-site-pilot="public"] .listing-back {
+  width: fit-content;
+  margin: 0 0 16px;
+  color: #16392B;
+  background: transparent;
+  border-color: #8A9B8E;
+  box-shadow: none;
+  text-decoration: none;
+}
+body[data-site-pilot="public"] .listing-back:hover { color: #16392B; background: #D8EFDF; border-color: #17664E; }
+body[data-site-pilot="public"] .bike-card.focused.listing-enhanced {
+  color-scheme: light;
+  color: #193C34;
+  background: #FFFCF5;
+  border: 1px solid #CBD5C8;
+  border-radius: 16px;
+  box-shadow: 0 16px 44px rgba(12, 39, 30, .10);
+  cursor: default;
+}
+body[data-site-pilot="public"] .listing-enhanced .bike-body,
+body[data-site-pilot="public"] .listing-enhanced.focused .bike-body {
+  display: block;
+  height: auto;
+  padding: 0;
+}
+body[data-site-pilot="public"] .listing-overview {
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(320px, .88fr);
+  align-items: stretch;
+}
+body[data-site-pilot="public"] .listing-gallery {
+  min-width: 0;
+  padding: 24px;
+  background: var(--premium-green);
+}
+body[data-site-pilot="public"] .listing-gallery-stage {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  border: 1px solid rgba(248, 200, 91, .28);
+  border-radius: 12px;
+  background: #E9E7DC;
+}
+body[data-site-pilot="public"] .listing-gallery-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  scroll-snap-type: x mandatory;
+  scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  cursor: grab;
+}
+body[data-site-pilot="public"] .listing-gallery-track::-webkit-scrollbar { display: none; }
+body[data-site-pilot="public"] .listing-gallery-track.is-dragging { cursor: grabbing; scroll-snap-type: none; scroll-behavior: auto; user-select: none; }
+body[data-site-pilot="public"] .listing-gallery-slide {
+  flex: 0 0 100%;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  scroll-snap-align: start;
+}
+body[data-site-pilot="public"] .listing-gallery-image {
+  display: block;
+  position: static;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  object-fit: cover;
+  object-position: center;
+}
+body[data-site-pilot="public"] .listing-gallery-image.is-full-view { object-fit: contain; background: #E9E7DC; }
+body[data-site-pilot="public"] .listing-gallery-arrow {
+  position: absolute;
+  top: 50%;
+  display: grid;
+  place-items: center;
+  width: 48px;
+  height: 48px;
+  padding: 0;
+  transform: translateY(-50%);
+  border: 1px solid rgba(22, 57, 43, .18);
+  border-radius: 50%;
+  color: #16392B;
+  background: rgba(255, 252, 245, .92);
+  box-shadow: 0 4px 16px rgba(12, 39, 30, .16);
+  transition: transform .16s ease-out, background-color .16s ease-out;
+}
+body[data-site-pilot="public"] .listing-gallery-arrow:hover { background: #F8C25B; transform: translateY(-50%) scale(1.05); }
+body[data-site-pilot="public"] .listing-gallery-arrow:active { transform: translateY(-50%) scale(.96); }
+body[data-site-pilot="public"] .listing-gallery-arrow.is-previous { left: 16px; }
+body[data-site-pilot="public"] .listing-gallery-arrow.is-next { right: 16px; }
+body[data-site-pilot="public"] .listing-gallery-arrow svg { width: 24px; height: 24px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+body[data-site-pilot="public"] .listing-gallery-counter {
+  position: absolute;
+  right: 16px;
+  bottom: 16px;
+  padding: 6px 10px;
+  border-radius: 999px;
+  color: #F4F0E2;
+  background: rgba(12, 39, 30, .88);
+  font: 600 13px/1.2 'Segoe UI', Tahoma, system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+body[data-site-pilot="public"] .listing-gallery-thumbs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+  margin-top: 16px;
+}
+body[data-site-pilot="public"] .listing-gallery-thumb {
+  min-width: 0;
+  height: 88px;
+  padding: 0;
+  overflow: hidden;
+  border: 2px solid transparent;
+  border-radius: 12px;
+  background: #E9E7DC;
+  opacity: .72;
+  transition: opacity .16s ease-out, border-color .16s ease-out, transform .16s ease-out;
+}
+body[data-site-pilot="public"] .listing-gallery-thumb:hover { opacity: 1; transform: translateY(-2px); }
+body[data-site-pilot="public"] .listing-gallery-thumb[aria-current="true"] { border-color: #F8A81C; opacity: 1; }
+body[data-site-pilot="public"] .listing-gallery-thumb img { width: 100%; height: 100%; object-fit: cover; }
+body[data-site-pilot="public"] .listing-gallery-empty {
+  width: 100%;
+  min-height: 420px;
+  aspect-ratio: 4 / 5;
+  border: 1px solid rgba(248, 200, 91, .24);
+  border-radius: 12px;
+}
+body[data-site-pilot="public"] .listing-gallery-empty-note { margin-top: 16px; color: #F4F0E2; text-align: center; }
+body[data-site-pilot="public"] .listing-info {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 24px;
+  padding: 32px;
+}
+body[data-site-pilot="public"] .listing-info .bike-id { display: grid; gap: 8px; padding: 0; }
+body[data-site-pilot="public"] .listing-info .bike-id h3 {
+  max-width: 100%;
+  color: #16392B;
+  font: 400 clamp(34px, 4vw, 48px)/1.05 Georgia, 'Times New Roman', serif;
+  letter-spacing: -.035em;
+  overflow-wrap: anywhere;
+}
+body[data-site-pilot="public"] .listing-info :is(.bike-specs, .bike-size) { margin: 0; color: #4C6153; font-size: 15px; }
+body[data-site-pilot="public"] .listing-info .badge.available { color: #17664E; }
+body[data-site-pilot="public"] .listing-info .badge.on_request { color: #765000; }
+body[data-site-pilot="public"] .listing-info .badge.busy { color: #8A3028; }
+body[data-site-pilot="public"] .listing-info-heading,
+body[data-site-pilot="public"] .listing-calendar-title {
+  margin: 0 0 12px;
+  color: #16392B;
+  font: 650 14px/1.3 'Segoe UI', Tahoma, system-ui, sans-serif;
+  letter-spacing: .035em;
+}
+body[data-site-pilot="public"] .listing-info .fleet-features { gap: 8px; margin: 0; }
+body[data-site-pilot="public"] .listing-info .fleet-features li { padding: 8px 12px; color: #16392B; background: #D8EFDF; font-size: 14px; }
+body[data-site-pilot="public"] .listing-info .bike-description { margin: 0; color: #193C34; font-size: 16px; line-height: 1.65; white-space: pre-line; }
+body[data-site-pilot="public"] .listing-rates { margin-top: auto; }
+body[data-site-pilot="public"] .listing-info :is(.fleet-prices, .fleet-dated-prices) {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 0;
+  padding: 20px;
+  color: #F4F0E2;
+  background: var(--premium-green);
+  border: 1px solid rgba(248, 200, 91, .24);
+  border-radius: 12px;
+  box-shadow: none;
+}
+body[data-site-pilot="public"] .listing-info :is(.fleet-rate, .money-row) { min-width: 0; text-align: left; }
+body[data-site-pilot="public"] .listing-info :is(.fleet-unit, .money-row dt) { color: #D8EFDF; font-size: 14px; }
+body[data-site-pilot="public"] .listing-info :is(.fleet-amount, .money-row dd) { margin-top: 4px; color: #F8C25B; font-size: clamp(22px, 2.5vw, 30px); white-space: nowrap; }
+body[data-site-pilot="public"] .listing-info .card-actions { width: 100%; margin: 0; }
+body[data-site-pilot="public"] .listing-enhanced .listing-availability {
+  position: static;
+  width: 100%;
+  margin: 0;
+  padding: 24px 32px 28px;
+  color: #193C34;
+  background: #F4F0E2;
+  border-top: 1px solid #CBD5C8;
+  --calendar-free: #17664E;
+  --calendar-busy: #F8A81C;
+  --calendar-unknown: #8A9B8E;
+}
+body[data-site-pilot="public"] .listing-enhanced .listing-availability::before { display: none; }
+body[data-site-pilot="public"] .listing-availability .fleet-calendar-heading { gap: 16px; margin-bottom: 16px; font-size: 16px; }
+body[data-site-pilot="public"] .listing-availability .fleet-calendar-heading time { color: #4C6153; font-size: 14px; }
+body[data-site-pilot="public"] .listing-availability .fleet-calendar-bar { gap: 3px; }
+body[data-site-pilot="public"] .listing-availability .fleet-calendar-bar span { height: 20px; border-radius: 4px; }
+body[data-site-pilot="public"] .listing-availability .fleet-calendar-legend { gap: 8px 20px; margin-top: 16px; font-size: 14px; }
+body[data-site-pilot="public"] .listing-availability .fleet-calendar-detail { margin-top: 8px; }
+body[data-site-pilot="public"] .listing-availability .fleet-calendar-detail summary { color: #16392B; }
+body[data-site-pilot="public"].listing-view #calculator-details { margin-top: 24px; }
+body[data-site-pilot="public"].listing-view #rent-calculator.for-listing {
+  margin: 0;
+  padding: 32px;
+  color: #193C34;
+  background: #FFFCF5;
+  border: 1px solid #CBD5C8;
+  border-radius: 16px;
+  box-shadow: 0 16px 44px rgba(12, 39, 30, .08);
+}
+body[data-site-pilot="public"].listing-view #rent-calculator.for-listing h2 {
+  color: #16392B;
+  font: 400 clamp(30px, 3.5vw, 42px)/1.12 Georgia, 'Times New Roman', serif;
+  letter-spacing: -.03em;
+}
+body[data-site-pilot="public"].listing-view #rent-calculator.for-listing #search {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 24px;
+  margin-top: 8px;
+}
+body[data-site-pilot="public"].listing-view #rent-calculator #search > .calculator-inputs { grid-column: 1; }
+body[data-site-pilot="public"].listing-view #rent-calculator #search > .calculator-presets { grid-column: 2; align-self: end; }
+body[data-site-pilot="public"].listing-view #rent-calculator #search > .calculator-dates { grid-column: 1; }
+body[data-site-pilot="public"].listing-view #rent-calculator #search > .calculator-date-note { grid-column: 2; }
+body[data-site-pilot="public"].listing-view #rent-calculator #search > :is(#calculator-total, #short-delivery, #calculator-month-offer, #calculator-status, #calculator-budget, #date-message, #calculator-availability, #calculator-check, #calculator-booking) { grid-column: 1 / -1; }
+body[data-site-pilot="public"].listing-view #rent-calculator .calculator-date-note { align-self: center; }
+body[data-site-pilot="public"].listing-view #rent-calculator .calculator-presets button { border-radius: 12px; }
+body[data-site-pilot="public"].listing-view #rent-calculator :is(input, select) { border-radius: 12px; }
+body[data-site-pilot="public"].listing-view #rent-calculator .action { border-radius: 12px; }
+body[data-site-pilot="public"].listing-view #calculator-booking .action { min-height: 52px; font-size: 16px; }
+
+/* Quick contact popup with real Telegram, WhatsApp and phone actions. */
+body[data-site-pilot="public"] .quick-contact {
+  position: fixed;
+  z-index: 30;
+  right: max(20px, env(safe-area-inset-right));
+  bottom: max(20px, env(safe-area-inset-bottom));
+  color-scheme: light;
+  font-family: 'Segoe UI', Tahoma, system-ui, sans-serif;
+}
+body[data-site-pilot="public"] .quick-contact-toggle {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  min-height: 52px;
+  padding: 12px 18px;
+  border: 1px solid #D18B13;
+  border-radius: 999px;
+  color: #16392B;
+  background: linear-gradient(160deg, #FFD071, #F8A81C);
+  box-shadow: 0 10px 28px rgba(12, 39, 30, .22), inset 0 1px 0 rgba(255, 255, 255, .55);
+  font: 650 15px/1.2 'Segoe UI', Tahoma, system-ui, sans-serif;
+  transition: transform .16s ease-out, box-shadow .16s ease-out;
+}
+body[data-site-pilot="public"] .quick-contact-toggle:hover { transform: translateY(-2px); box-shadow: 0 14px 32px rgba(12, 39, 30, .26); }
+body[data-site-pilot="public"] .quick-contact-toggle:active { transform: translateY(0); }
+body[data-site-pilot="public"] .quick-contact-toggle svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+body[data-site-pilot="public"] .quick-contact-panel {
+  position: absolute;
+  right: 0;
+  bottom: 68px;
+  width: min(360px, calc(100vw - 32px));
+  padding: 20px;
+  border: 1px solid #CBD5C8;
+  border-radius: 16px;
+  color: #193C34;
+  background: #FFFCF5;
+  box-shadow: 0 20px 56px rgba(12, 39, 30, .24);
+}
+body[data-site-pilot="public"] .quick-contact-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; }
+body[data-site-pilot="public"] .quick-contact-head h2 { margin: 0; color: #16392B; font: 400 26px/1.15 Georgia, 'Times New Roman', serif; }
+body[data-site-pilot="public"] .quick-contact-head p { margin-top: 8px; color: #4C6153; font-size: 14px; line-height: 1.5; }
+body[data-site-pilot="public"] .quick-contact-close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #CBD5C8;
+  border-radius: 50%;
+  color: #16392B;
+  background: #F4F0E2;
+}
+body[data-site-pilot="public"] .quick-contact-close:hover { background: #D8EFDF; }
+body[data-site-pilot="public"] .quick-contact-close svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }
+body[data-site-pilot="public"] .quick-contact-links { display: grid; gap: 8px; margin-top: 20px; }
+body[data-site-pilot="public"] .quick-contact-link {
+  display: grid;
+  grid-template-columns: 44px minmax(0, 1fr) 20px;
+  align-items: center;
+  gap: 12px;
+  min-height: 64px;
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  color: #16392B;
+  text-decoration: none;
+  transition: background-color .16s ease-out, border-color .16s ease-out, transform .16s ease-out;
+}
+body[data-site-pilot="public"] .quick-contact-link:hover { background: #D8EFDF; border-color: #8A9B8E; transform: translateX(2px); }
+body[data-site-pilot="public"] .quick-contact-link > svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
+body[data-site-pilot="public"] .quick-contact-icon { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; color: #F4F0E2; background: var(--premium-green); }
+body[data-site-pilot="public"] .quick-contact-icon svg { width: 23px; height: 23px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+body[data-site-pilot="public"] .quick-contact-copy { display: grid; gap: 2px; min-width: 0; }
+body[data-site-pilot="public"] .quick-contact-copy strong { font-size: 15px; }
+body[data-site-pilot="public"] .quick-contact-copy small { color: #4C6153; font-size: 13px; overflow-wrap: anywhere; }
+
+@media (max-width: 959px) {
+  body[data-site-pilot="public"] .listing-overview { grid-template-columns: minmax(0, 1fr); }
+  body[data-site-pilot="public"] .listing-gallery-stage { aspect-ratio: 4 / 4.6; }
+  body[data-site-pilot="public"] .listing-gallery-image.is-full-view { object-fit: contain; }
+  body[data-site-pilot="public"] .listing-info { padding: 28px; }
+}
+@media (max-width: 759px) {
+  body[data-site-pilot="public"].listing-view .site-hero ~ .book { margin-top: 16px; }
+  body[data-site-pilot="public"] .listing-gallery { padding: 16px; }
+  body[data-site-pilot="public"] .listing-gallery-stage { aspect-ratio: 4 / 5; }
+  body[data-site-pilot="public"] .listing-gallery-thumb { height: 72px; }
+  body[data-site-pilot="public"] .listing-info { gap: 20px; padding: 24px 20px; }
+  body[data-site-pilot="public"] .listing-info .bike-id h3 { font-size: clamp(32px, 10vw, 42px); }
+  body[data-site-pilot="public"] .listing-info :is(.fleet-prices, .fleet-dated-prices) { grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 16px; }
+  body[data-site-pilot="public"] .listing-info :is(.fleet-rate, .money-row) { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; width: 100%; }
+  body[data-site-pilot="public"] .listing-info :is(.fleet-amount, .money-row dd) { margin: 0 0 0 auto; font-size: 24px; }
+  body[data-site-pilot="public"] .listing-enhanced .listing-availability { padding: 20px; }
+  body[data-site-pilot="public"] .listing-availability .fleet-calendar-heading { align-items: flex-start; flex-direction: column; gap: 4px; }
+  body[data-site-pilot="public"] .listing-availability .fleet-calendar-bar { gap: 2px; }
+  body[data-site-pilot="public"] .listing-availability .fleet-calendar-bar span { height: 16px; border-radius: 3px; }
+  body[data-site-pilot="public"].listing-view #calculator-details { margin-top: 16px; }
+  body[data-site-pilot="public"].listing-view #rent-calculator.for-listing { padding: 24px 20px; }
+  body[data-site-pilot="public"].listing-view #rent-calculator.for-listing #search { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+  body[data-site-pilot="public"].listing-view #rent-calculator #search > :is(.calculator-inputs, .calculator-presets, .calculator-dates, .calculator-date-note) { grid-column: 1 / -1; }
+  body[data-site-pilot="public"].listing-view #rent-calculator .calculator-date-note { align-items: flex-start; }
+  body[data-site-pilot="public"] .quick-contact { right: max(16px, env(safe-area-inset-right)); bottom: max(16px, env(safe-area-inset-bottom)); }
+  body[data-site-pilot="public"] .quick-contact-toggle { width: 56px; height: 56px; padding: 0; }
+  body[data-site-pilot="public"] .quick-contact-toggle > span { display: none; }
+  body[data-site-pilot="public"] .quick-contact-panel { bottom: 68px; }
+}
+@media (max-width: 390px) {
+  body[data-site-pilot="public"] .listing-gallery-arrow { width: 44px; height: 44px; }
+  body[data-site-pilot="public"] .listing-gallery-arrow.is-previous { left: 8px; }
+  body[data-site-pilot="public"] .listing-gallery-arrow.is-next { right: 8px; }
+  body[data-site-pilot="public"] .listing-gallery-thumbs { gap: 8px; }
+  body[data-site-pilot="public"] .listing-gallery-thumb { height: 64px; }
+  body[data-site-pilot="public"] .quick-contact-panel { padding: 16px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-site-pilot="public"] .listing-gallery-track { scroll-behavior: auto; }
+  body[data-site-pilot="public"] :is(.listing-gallery-arrow, .listing-gallery-thumb, .quick-contact-toggle, .quick-contact-link) { transition: none; }
+  body[data-site-pilot="public"] .listing-gallery-thumb:hover,
+  body[data-site-pilot="public"] .quick-contact-toggle:hover,
+  body[data-site-pilot="public"] .quick-contact-link:hover { transform: none; }
+}
+
+
+/* Version 1.0: breadcrumbs, uncropped portrait photography and listing return. */
+body[data-site-pilot="public"].listing-view #result { padding-top: 0; }
+body[data-site-pilot="public"].listing-view #all-bikes { display: none !important; }
+body[data-site-pilot="public"].listing-view .site-hero ~ .book { margin-top: 8px; }
+body[data-site-pilot="public"] .listing-overview { grid-template-columns: minmax(330px, .88fr) minmax(0, 1.12fr); }
+body[data-site-pilot="public"] .listing-gallery-stage { aspect-ratio: 9 / 16; }
+body[data-site-pilot="public"] .listing-gallery-image,
+body[data-site-pilot="public"] .listing-gallery-image.is-full-view {
+  object-fit: contain;
+  object-position: center;
+  background: #E9E7DC;
+}
+body[data-site-pilot="public"] .listing-gallery-empty { aspect-ratio: 9 / 16; }
+@media (max-width: 959px) {
+  body[data-site-pilot="public"] .listing-overview { grid-template-columns: minmax(0, 1fr); }
+  body[data-site-pilot="public"] .listing-gallery-stage { aspect-ratio: 9 / 16; max-height: 760px; }
+  body[data-site-pilot="public"] .listing-gallery { display: grid; justify-items: stretch; }
+}
+@media (max-width: 759px) {
+  body[data-site-pilot="public"].listing-view .site-hero ~ .book { margin-top: 0; }
+  body[data-site-pilot="public"] .listing-gallery-stage { max-height: none; }
+}

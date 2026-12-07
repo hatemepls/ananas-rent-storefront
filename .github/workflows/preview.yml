@@ -21,7 +21,7 @@ jobs:
               --hide-scrollbars --force-device-scale-factor=1 --lang=ru \
               --user-data-dir="$RUNNER_TEMP/chrome-${size%,*}" --window-size="$size" \
               --virtual-time-budget=3000 --screenshot="$PWD/dist/view-${size%,*}.png" \
-              "file://$PWD/dist/preview.html?lang=ru"
+              "file://$PWD/dist/index.html?lang=ru"
             test -s "dist/view-${size%,*}.png"
           done
       - uses: actions/upload-artifact@v4
@@ -31,4 +31,4 @@ jobs:
           if-no-files-found: error
           retention-days: 14
       - name: Link preview
-        run: echo "Download **design-preview** below. Open **preview.html** in a browser to try the site. The two PNG files show the mobile and desktop layouts." >> "$GITHUB_STEP_SUMMARY"
+        run: echo "Download **design-preview** below. Open **index.html** in a browser to try the site. The two PNG files show the mobile and desktop layouts." >> "$GITHUB_STEP_SUMMARY"

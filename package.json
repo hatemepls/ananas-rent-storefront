@@ -1,0 +1,10 @@
+{
+  "name": "ananas-rent-storefront-preview",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "node preview/server.mjs",
+    "start": "node preview/server.mjs",
+    "build": "node preview/build.mjs"
+  }
+}

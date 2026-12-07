@@ -1,0 +1,413 @@
+/* Local design studies only. The production catalogue remains unchanged. */
+.preview-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 24px;
+  padding: 12px clamp(16px, 3vw, 32px);
+  color-scheme: light;
+  background: #F4F0E2;
+  color: #16392B;
+  border-bottom: 1px solid #CBD5C8;
+  font: 500 14px/1.5 'Segoe UI', Tahoma, system-ui, sans-serif;
+}
+.preview-notice p { margin: 0; }
+.preview-variant-nav { display: flex; flex-wrap: wrap; gap: 8px; }
+.preview-variant-nav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 12px;
+  border: 1px solid #8A9B8E;
+  border-radius: 12px;
+  color: #16392B;
+  text-decoration: none;
+  white-space: nowrap;
+}
+.preview-variant-nav a:hover { background: #D8EFDF; border-color: #17664E; }
+.preview-variant-nav a[aria-current="page"] { background: #F8A81C; border-color: #F8A81C; font-weight: 700; }
+.preview-variant-nav a:focus-visible { outline-color: #17664E; }
+@media (max-width: 900px) {
+  .preview-notice { align-items: flex-start; flex-direction: column; }
+}
+
+body[data-card-variant] .cards { gap: 16px; margin-top: 24px; align-items: stretch; }
+body[data-card-variant] .bike-card {
+  min-width: 0;
+  border-radius: 16px;
+  box-shadow: none;
+  overflow: hidden;
+}
+body[data-card-variant] .bike-card .bike-body,
+body[data-card-variant] .bike-card.focused .bike-body { height: 100%; padding: 0; align-items: stretch; }
+body[data-card-variant] .bike-card .thumbnail { flex: none; border-radius: 0; }
+body[data-card-variant] .bike-card .fleet-description {
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+body[data-card-variant] .bike-card .card-actions { width: auto; justify-self: stretch; }
+body[data-card-variant] .bike-card .card-actions .action { border-radius: 12px; box-shadow: none; }
+body[data-card-variant] .bike-card .bike-id h3 {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+body[data-card-variant] .bike-card .fleet-prices > div,
+body[data-card-variant] .bike-card .fleet-dated-prices > div { min-width: 0; }
+
+/* Shared light-card language from the rental brandbook. */
+body:is([data-card-variant="grid"], [data-card-variant="horizontal"], [data-card-variant="minimal"]) .bike-card {
+  color-scheme: light;
+  color: #193C34;
+  background: #FFFCF5;
+  border: 1px solid #CBD5C8;
+}
+body:is([data-card-variant="grid"], [data-card-variant="horizontal"], [data-card-variant="minimal"]) .bike-card :focus-visible { outline-color: #17664E; }
+body:is([data-card-variant="grid"], [data-card-variant="horizontal"], [data-card-variant="minimal"]) .bike-card .bike-id h3 { color: #16392B; }
+body:is([data-card-variant="grid"], [data-card-variant="horizontal"], [data-card-variant="minimal"]) .bike-card :is(.bike-specs, .bike-size, .fleet-unit, .fleet-calendar-heading time) { color: #4C6153; }
+body:is([data-card-variant="grid"], [data-card-variant="horizontal"], [data-card-variant="minimal"]) .bike-card :is(.fleet-description, .bike-description),
+body:is([data-card-variant="grid"], [data-card-variant="horizontal"], [data-card-variant="minimal"]) .bike-card.focused .bike-description { color: #193C34; }
+body:is([data-card-variant="grid"], [data-card-variant="horizontal"], [data-card-variant="minimal"]) .bike-card .badge.available { color: #17664E; }
+body:is([data-card-variant="grid"], [data-card-variant="horizontal"], [data-card-variant="minimal"]) .bike-card .badge.on_request { color: #765000; }
+body:is([data-card-variant="grid"], [data-card-variant="horizontal"], [data-card-variant="minimal"]) .bike-card .badge.busy { color: #8A3028; }
+body:is([data-card-variant="grid"], [data-card-variant="horizontal"], [data-card-variant="minimal"]) .bike-card .fleet-features li { color: #16392B; background: #D8EFDF; }
+body:is([data-card-variant="grid"], [data-card-variant="horizontal"], [data-card-variant="minimal"]) .bike-card :is(.fleet-prices, .fleet-dated-prices) {
+  background: transparent;
+  border: 0;
+  border-top: 1px solid #CBD5C8;
+  border-radius: 0;
+  box-shadow: none;
+}
+body:is([data-card-variant="grid"], [data-card-variant="horizontal"], [data-card-variant="minimal"]) .bike-card :is(.fleet-amount, .fleet-dated-prices dd) { color: #16392B; }
+body:is([data-card-variant="grid"], [data-card-variant="horizontal"], [data-card-variant="minimal"]) .bike-card .fleet-calendar {
+  --calendar-free: #17664E;
+  --calendar-busy: #F8A81C;
+  --calendar-unknown: #8A9B8E;
+  color: #193C34;
+}
+body:is([data-card-variant="grid"], [data-card-variant="horizontal"], [data-card-variant="minimal"]) .bike-card .card-actions .action.select-bike {
+  color: #16392B;
+  background: transparent;
+  border-color: #16392B;
+}
+body:is([data-card-variant="grid"], [data-card-variant="horizontal"], [data-card-variant="minimal"]) .bike-card .card-actions .action.select-bike:hover { background: #D8EFDF; }
+body:is([data-card-variant="grid"], [data-card-variant="horizontal"], [data-card-variant="minimal"]) .bike-card .card-actions .action.forest {
+  color: #16392B;
+  background: #F8A81C;
+  border-color: #F8A81C;
+}
+body:is([data-card-variant="grid"], [data-card-variant="horizontal"], [data-card-variant="minimal"]) .bike-card .card-actions .action.forest:hover { background: #FFBC45; }
+
+/* 01 — strict editorial grid, large photography and aligned actions. */
+body[data-card-variant="grid"] .bike-card .bike-body { display: flex; flex-direction: column; gap: 0; }
+body[data-card-variant="grid"] .bike-card .bike-head { display: contents; }
+body[data-card-variant="grid"] .bike-card .thumbnail {
+  aspect-ratio: 4 / 3;
+  border: 0;
+  border-bottom: 1px solid #CBD5C8;
+  background: #D8EFDF;
+}
+body[data-card-variant="grid"] .bike-card .owner-cover { object-fit: contain; padding: 20px; }
+body[data-card-variant="grid"] .bike-card .bike-id { gap: 8px; padding: 20px 20px 0; }
+body[data-card-variant="grid"] .bike-card .bike-id h3 { font-size: clamp(24px, 2.4vw, 30px); }
+body[data-card-variant="grid"] .bike-card :is(.fleet-prices, .fleet-dated-prices) {
+  justify-content: space-between;
+  gap: 12px;
+  margin: 16px 20px 0;
+  padding: 12px 0 0;
+}
+body[data-card-variant="grid"] .bike-card :is(.fleet-description, .bike-description) { margin: 12px 20px 0; }
+body[data-card-variant="grid"] .bike-card .fleet-calendar { margin: 16px 20px 0; }
+body[data-card-variant="grid"] .bike-card .card-actions { margin: auto 20px 20px; padding-top: 24px; }
+@media (min-width: 700px) {
+  body[data-card-variant="grid"] .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 1100px) {
+  body[data-card-variant="grid"] .cards { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* 02 — landscape inventory rows with a dedicated media column. */
+body[data-card-variant="horizontal"] .bike-card .bike-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "media" "identity" "pricing" "description" "calendar" "actions";
+  gap: 0;
+}
+body[data-card-variant="horizontal"] .bike-card .bike-head { display: contents; }
+body[data-card-variant="horizontal"] .bike-card .thumbnail {
+  grid-area: media;
+  aspect-ratio: 16 / 9;
+  border: 0;
+  border-bottom: 1px solid #CBD5C8;
+  background: #D8EFDF;
+}
+body[data-card-variant="horizontal"] .bike-card .owner-cover { object-fit: contain; padding: 20px; }
+body[data-card-variant="horizontal"] .bike-card .bike-id { grid-area: identity; gap: 8px; padding: 20px 20px 0; }
+body[data-card-variant="horizontal"] .bike-card .bike-id h3 { font-size: clamp(25px, 3vw, 34px); }
+body[data-card-variant="horizontal"] .bike-card :is(.fleet-prices, .fleet-dated-prices) { grid-area: pricing; margin: 16px 20px 0; padding: 12px 0 0; }
+body[data-card-variant="horizontal"] .bike-card :is(.fleet-description, .bike-description) { grid-area: description; margin: 12px 20px 0; }
+body[data-card-variant="horizontal"] .bike-card .fleet-calendar { grid-area: calendar; margin: 16px 20px 0; }
+body[data-card-variant="horizontal"] .bike-card .card-actions { grid-area: actions; align-self: end; margin: 24px 20px 20px; }
+@media (min-width: 740px) {
+  body[data-card-variant="horizontal"] .bike-card .bike-body {
+    grid-template-columns: minmax(240px, 36%) minmax(0, 1fr);
+    grid-template-areas: "media identity" "media pricing" "media description" "media calendar" "media actions";
+    column-gap: 24px;
+  }
+  body[data-card-variant="horizontal"] .bike-card .thumbnail { height: 100%; min-height: 100%; aspect-ratio: auto; border-bottom: 0; border-right: 1px solid #CBD5C8; }
+  body[data-card-variant="horizontal"] .bike-card .bike-id { padding: 24px 24px 0 0; }
+  body[data-card-variant="horizontal"] .bike-card :is(.fleet-prices, .fleet-dated-prices) { margin: 16px 24px 0 0; }
+  body[data-card-variant="horizontal"] .bike-card :is(.fleet-description, .bike-description) { margin: 12px 24px 0 0; }
+  body[data-card-variant="horizontal"] .bike-card .fleet-calendar { margin: 16px 24px 0 0; }
+  body[data-card-variant="horizontal"] .bike-card .card-actions { margin: 24px 24px 24px 0; }
+}
+
+/* 03 — forest photo posters with portrait media and amber pricing. */
+body:is([data-card-variant="poster"], [data-card-variant="poster-wide"]) .bike-card { background: #16392B; border: 1px solid #4C6153; }
+body:is([data-card-variant="poster"], [data-card-variant="poster-wide"]) .bike-card .bike-body { display: flex; flex-direction: column; gap: 0; }
+body:is([data-card-variant="poster"], [data-card-variant="poster-wide"]) .bike-card .bike-head { display: contents; }
+body:is([data-card-variant="poster"], [data-card-variant="poster-wide"]) .bike-card .thumbnail {
+  grid-area: media;
+  aspect-ratio: 9 / 16;
+  border: 0;
+  border-bottom: 1px solid #4C6153;
+  background: #102A21;
+}
+body:is([data-card-variant="poster"], [data-card-variant="poster-wide"]) .bike-card .owner-cover { object-fit: contain; padding: 16px; }
+body:is([data-card-variant="poster"], [data-card-variant="poster-wide"]) .bike-card .bike-id { grid-area: identity; gap: 8px; padding: 24px 24px 0; }
+body:is([data-card-variant="poster"], [data-card-variant="poster-wide"]) .bike-card .bike-id h3 { color: #F4F0E2; font-size: clamp(26px, 3vw, 34px); }
+body:is([data-card-variant="poster"], [data-card-variant="poster-wide"]) .bike-card :is(.bike-specs, .bike-size, .fleet-unit, .fleet-calendar-heading time) { color: #D8EFDF; }
+body:is([data-card-variant="poster"], [data-card-variant="poster-wide"]) .bike-card :is(.fleet-description, .bike-description),
+body:is([data-card-variant="poster"], [data-card-variant="poster-wide"]) .bike-card.focused .bike-description { color: #F4F0E2; }
+body:is([data-card-variant="poster"], [data-card-variant="poster-wide"]) .bike-card .badge.available { color: #B8E6C5; }
+body:is([data-card-variant="poster"], [data-card-variant="poster-wide"]) .bike-card .badge.on_request { color: #FFCF7C; }
+body:is([data-card-variant="poster"], [data-card-variant="poster-wide"]) .bike-card .badge.busy { color: #FFB8AA; }
+body:is([data-card-variant="poster"], [data-card-variant="poster-wide"]) .bike-card .fleet-features li { color: #D8EFDF; background: #17664E; }
+body:is([data-card-variant="poster"], [data-card-variant="poster-wide"]) .bike-card :is(.fleet-prices, .fleet-dated-prices) {
+  grid-area: pricing;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 20px 24px 0;
+  padding: 16px 0 0;
+  background: transparent;
+  border: 0;
+  border-top: 1px solid #4C6153;
+  border-radius: 0;
+  box-shadow: none;
+}
+body:is([data-card-variant="poster"], [data-card-variant="poster-wide"]) .bike-card :is(.fleet-amount, .fleet-dated-prices dd) { color: #F8A81C; font-size: clamp(22px, 3vw, 28px); }
+body:is([data-card-variant="poster"], [data-card-variant="poster-wide"]) .bike-card :is(.fleet-description, .bike-description) { grid-area: description; margin: 16px 24px 0; }
+body:is([data-card-variant="poster"], [data-card-variant="poster-wide"]) .bike-card .fleet-calendar {
+  --calendar-free: #77BD93;
+  --calendar-busy: #F8A81C;
+  --calendar-unknown: #8A9B8E;
+  position: relative;
+  grid-area: calendar;
+  margin: 20px 24px 0;
+  color: #F4F0E2;
+}
+body:is([data-card-variant="poster"], [data-card-variant="poster-wide"]) .bike-card .fleet-calendar::before {
+  content: "";
+  position: absolute;
+  top: -21px;
+  right: -24px;
+  left: -24px;
+  height: 1px;
+  background: rgba(255, 255, 255, .48);
+  pointer-events: none;
+}
+body:is([data-card-variant="poster"], [data-card-variant="poster-wide"]) .bike-card .card-actions { grid-area: actions; margin: auto 24px 24px; padding-top: 24px; }
+body:is([data-card-variant="poster"], [data-card-variant="poster-wide"]) .bike-card .card-actions .action.select-bike { color: #F4F0E2; background: transparent; border-color: #D8EFDF; }
+body:is([data-card-variant="poster"], [data-card-variant="poster-wide"]) .bike-card .card-actions .action.select-bike:hover { background: #17664E; }
+body:is([data-card-variant="poster"], [data-card-variant="poster-wide"]) .bike-card .card-actions .action.forest { color: #16392B; background: #F8A81C; border-color: #F8A81C; }
+body:is([data-card-variant="poster"], [data-card-variant="poster-wide"]) .bike-card .card-actions .action.forest:hover { background: #FFBC45; }
+@media (min-width: 760px) {
+  body:is([data-card-variant="poster"], [data-card-variant="poster-wide"]) .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  body:is([data-card-variant="poster"], [data-card-variant="poster-wide"]) .bike-card .bike-body {
+    display: grid;
+    grid-template-columns: minmax(0, 36%) minmax(0, 1fr);
+    grid-template-areas: "media identity" "media pricing" "media description" "calendar calendar" "actions actions";
+    grid-template-rows: auto auto auto auto 1fr;
+    column-gap: 16px;
+  }
+  body:is([data-card-variant="poster"], [data-card-variant="poster-wide"]) .bike-card .thumbnail {
+    align-self: stretch;
+    height: 100%;
+    min-height: 0;
+    aspect-ratio: auto;
+    border-right: 1px solid #4C6153;
+    border-bottom: 1px solid #4C6153;
+  }
+  body:is([data-card-variant="poster"], [data-card-variant="poster-wide"]) .bike-card .bike-id { align-self: start; padding: 16px 16px 0 0; }
+  body:is([data-card-variant="poster"], [data-card-variant="poster-wide"]) .bike-card :is(.fleet-prices, .fleet-dated-prices) { align-self: start; margin: 16px 16px 0 0; padding-top: 16px; }
+  body:is([data-card-variant="poster"], [data-card-variant="poster-wide"]) .bike-card :is(.fleet-description, .bike-description) { align-self: start; margin: 16px 16px 0 0; }
+  body:is([data-card-variant="poster"], [data-card-variant="poster-wide"]) .bike-card .fleet-calendar { margin: 20px 20px 0; }
+  body:is([data-card-variant="poster"], [data-card-variant="poster-wide"]) .bike-card .fleet-calendar::before { right: -20px; left: -20px; }
+  body:is([data-card-variant="poster"], [data-card-variant="poster-wide"]) .bike-card .card-actions { margin: auto 20px 20px; }
+  body[data-card-variant="poster-wide"] .bike-card .bike-body { grid-template-columns: minmax(0, 42%) minmax(0, 1fr); }
+}
+@media (min-width: 1100px) {
+  body[data-card-variant="poster-wide"] .bike-card .bike-body { grid-template-columns: minmax(0, 48%) minmax(0, 1fr); }
+}
+
+/* 04 — edge-to-edge portrait media above full-width lower sections. */
+body[data-card-variant="minimal"] .bike-card .bike-body {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 42%;
+  grid-template-areas: "identity media" "pricing media" "description description" "calendar calendar" "actions actions";
+  grid-template-rows: auto auto auto auto 1fr;
+  gap: 16px 0;
+  padding: 0;
+}
+body[data-card-variant="minimal"] .bike-card.focused .bike-body { padding: 0; }
+body[data-card-variant="minimal"] .bike-card .bike-head { display: contents; }
+body[data-card-variant="minimal"] .bike-card .thumbnail {
+  grid-area: media;
+  align-self: stretch;
+  width: 100%;
+  height: 100%;
+  aspect-ratio: 9 / 16;
+  border: 0;
+  border-left: 1px solid #CBD5C8;
+  border-bottom: 1px solid #CBD5C8;
+  border-radius: 0;
+  background: #D8EFDF;
+}
+body[data-card-variant="minimal"] .bike-card :is(.bike-photo, .owner-cover) { object-fit: cover; padding: 0; }
+body[data-card-variant="minimal"] .bike-card .bike-id { grid-area: identity; align-self: start; gap: 8px; padding: 20px 16px 0 20px; }
+body[data-card-variant="minimal"] .bike-card .bike-id h3 { font-size: clamp(23px, 2.5vw, 29px); }
+body[data-card-variant="minimal"] .bike-card :is(.fleet-prices, .fleet-dated-prices) {
+  grid-area: pricing;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  align-self: start;
+  gap: 8px;
+  margin: 0 16px 0 20px;
+  padding: 12px 0 0;
+}
+body[data-card-variant="minimal"] .bike-card .fleet-amount { font-size: clamp(24px, 3vw, 32px); line-height: 1.1; }
+body[data-card-variant="minimal"] .bike-card :is(.fleet-description, .bike-description) { grid-area: description; margin: 0 20px; }
+body[data-card-variant="minimal"] .bike-card .fleet-calendar { position: relative; grid-area: calendar; margin: 0 20px; }
+body[data-card-variant="minimal"] .bike-card .fleet-calendar::before {
+  content: "";
+  position: absolute;
+  top: -17px;
+  right: -20px;
+  left: -20px;
+  height: 1px;
+  background: #FFFFFF;
+  pointer-events: none;
+}
+body[data-card-variant="minimal"] .bike-card .card-actions { display: flex; flex-wrap: wrap; grid-area: actions; align-self: end; gap: 8px; margin: 0 20px 20px; }
+body[data-card-variant="minimal"] .bike-card .card-actions .action { width: auto; min-width: 140px; flex: 1 1 140px; }
+@media (min-width: 560px) {
+  body[data-card-variant="minimal"] .bike-card .bike-body { grid-template-columns: minmax(0, 1fr) 40%; }
+  body[data-card-variant="minimal"] .bike-card .thumbnail { aspect-ratio: auto; }
+  body[data-card-variant="minimal"] .bike-card .bike-id { padding: 24px 20px 0 24px; }
+  body[data-card-variant="minimal"] .bike-card :is(.fleet-prices, .fleet-dated-prices) { margin: 0 20px 0 24px; }
+  body[data-card-variant="minimal"] .bike-card :is(.fleet-description, .bike-description) { margin: 0 24px; }
+  body[data-card-variant="minimal"] .bike-card .fleet-calendar { margin: 0 24px; }
+  body[data-card-variant="minimal"] .bike-card .fleet-calendar::before { right: -24px; left: -24px; }
+  body[data-card-variant="minimal"] .bike-card .card-actions { margin: 0 24px 24px; }
+}
+@media (min-width: 800px) {
+  body[data-card-variant="minimal"] .cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Mobile catalogue: one draggable row, left-hand media and comparable widths. */
+@media (max-width: 759px) {
+  body[data-card-variant] .cards:not(:has(.bike-card.focused)) {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: calc((100% - 16px) / 1.25);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x proximity;
+    scrollbar-width: thin;
+    padding-bottom: 8px;
+    cursor: grab;
+  }
+  body[data-card-variant] .cards:not(:has(.bike-card.focused)) .bike-card { scroll-snap-align: start; }
+  body[data-card-variant] .cards.is-dragging {
+    scroll-snap-type: none;
+    cursor: grabbing;
+    user-select: none;
+  }
+  body:is([data-card-variant="grid"], [data-card-variant="horizontal"], [data-card-variant="poster"], [data-card-variant="poster-wide"]) .bike-card .bike-body {
+    display: grid;
+    grid-template-areas: "media identity" "media pricing" "media description" "calendar calendar" "actions actions";
+    grid-template-rows: auto auto auto auto 1fr;
+    column-gap: 12px;
+    row-gap: 0;
+  }
+  body[data-card-variant="grid"] .bike-card .bike-body { grid-template-columns: minmax(0, 30%) minmax(0, 1fr); }
+  body[data-card-variant="horizontal"] .bike-card .bike-body { grid-template-columns: minmax(0, 34%) minmax(0, 1fr); }
+  body[data-card-variant="poster"] .bike-card .bike-body { grid-template-columns: minmax(0, 32%) minmax(0, 1fr); }
+  body[data-card-variant="poster-wide"] .bike-card .bike-body { grid-template-columns: minmax(0, 40%) minmax(0, 1fr); }
+  body[data-card-variant] .bike-card .thumbnail {
+    grid-area: media;
+    align-self: stretch;
+    height: 100%;
+    min-height: 0;
+    aspect-ratio: auto;
+    border-left: 0;
+    border-right: 1px solid #CBD5C8;
+  }
+  body:is([data-card-variant="poster"], [data-card-variant="poster-wide"]) .bike-card .thumbnail { border-right-color: #4C6153; }
+  body:is([data-card-variant="grid"], [data-card-variant="horizontal"], [data-card-variant="poster"], [data-card-variant="poster-wide"]) .bike-card .owner-cover { object-fit: contain; padding: 8px; }
+  body[data-card-variant] .bike-card .bike-id {
+    grid-area: identity;
+    align-self: start;
+    gap: 8px;
+    padding: 16px 12px 0 0;
+  }
+  body[data-card-variant] .bike-card .bike-id h3 { font-size: 22px; }
+  body[data-card-variant] .bike-card :is(.fleet-prices, .fleet-dated-prices) {
+    grid-area: pricing;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    align-self: start;
+    gap: 8px;
+    margin: 12px 12px 0 0;
+    padding: 12px 0 0;
+  }
+  body[data-card-variant] .bike-card :is(.fleet-amount, .fleet-dated-prices dd) { font-size: 22px; }
+  body[data-card-variant] .bike-card :is(.fleet-description, .bike-description) {
+    grid-area: description;
+    align-self: start;
+    margin: 12px 12px 0 0;
+  }
+  body[data-card-variant] .bike-card .fleet-calendar { grid-area: calendar; margin: 16px 16px 0; }
+  body[data-card-variant] .bike-card .card-actions {
+    grid-area: actions;
+    align-self: end;
+    margin: auto 16px 16px;
+    padding-top: 16px;
+  }
+  body:is([data-card-variant="poster"], [data-card-variant="poster-wide"]) .bike-card .fleet-calendar::before {
+    top: -17px;
+    right: -16px;
+    left: -16px;
+  }
+  body[data-card-variant="minimal"] .bike-card .bike-body {
+    grid-template-columns: minmax(0, 46%) minmax(0, 1fr);
+    grid-template-areas: "media identity" "media pricing" "description description" "calendar calendar" "actions actions";
+    grid-template-rows: auto auto auto auto 1fr;
+    gap: 12px 0;
+  }
+  body[data-card-variant="minimal"] .bike-card .thumbnail { border-right-color: #CBD5C8; }
+  body[data-card-variant="minimal"] .bike-card .bike-id { padding: 16px 12px 0; }
+  body[data-card-variant="minimal"] .bike-card :is(.fleet-prices, .fleet-dated-prices) { margin: 0 12px; }
+  body[data-card-variant="minimal"] .bike-card :is(.fleet-description, .bike-description) { margin: 0 16px; }
+  body[data-card-variant="minimal"] .bike-card .fleet-calendar { margin: 0 16px; }
+  body[data-card-variant="minimal"] .bike-card .fleet-calendar::before {
+    top: -13px;
+    right: -16px;
+    left: -16px;
+  }
+  body[data-card-variant="minimal"] .bike-card .card-actions { margin: 0 16px 16px; padding-top: 0; }
+}

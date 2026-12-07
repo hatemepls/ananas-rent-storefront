@@ -1,0 +1,824 @@
+/* Shared storefront refinements for every local design study. */
+body[data-site-pilot="public"] {
+  --premium-green: linear-gradient(135deg, #0C271E 0%, #16392B 42%, #1D5640 78%, #287154 120%);
+  --premium-green-hover: linear-gradient(135deg, #123328 0%, #1B4937 46%, #27684E 100%);
+  --premium-border: rgba(248, 200, 91, .24);
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 24px;
+  --space-6: 32px;
+  --space-7: 48px;
+}
+body[data-site-pilot="public"] .mast {
+  background: var(--premium-green);
+  border-bottom-color: var(--premium-border);
+}
+body[data-site-pilot="public"] .rental-nav { gap: 8px 24px; }
+body[data-site-pilot="public"] .rental-nav a { text-decoration: none; }
+body[data-site-pilot="public"] .rental-nav a:hover { text-decoration: none; }
+body[data-site-pilot="public"] .request-nav-link { color: #F8C25B; }
+body[data-site-pilot="public"] :is(.catalog-categories button[aria-pressed="true"], #rent-calculator .calculator-presets button[aria-pressed="true"]) {
+  color: #F4F0E2;
+  background: var(--premium-green);
+  border-color: #3E745B;
+}
+body[data-site-pilot="public"] .site-hero ~ .book .rental-entry-point > #calculator-open {
+  width: 100%;
+  max-width: none;
+}
+body:not([data-card-variant]) .bike-card,
+body:is([data-card-variant="poster"], [data-card-variant="poster-wide"]) .bike-card {
+  background: var(--premium-green);
+}
+body[data-site-pilot="public"] :is(.ride, .ride > summary, .ride > summary:hover) { background: var(--premium-green); }
+body[data-site-pilot="public"] .fine {
+  margin-top: 48px;
+  padding-top: 32px;
+}
+body[data-site-pilot="public"] .fine h2 { margin-bottom: 24px; }
+body[data-site-pilot="public"] .terms-summary {
+  gap: 16px;
+  margin-top: 24px;
+}
+body[data-site-pilot="public"] .terms-summary article {
+  position: relative;
+  min-width: 0;
+  padding: 24px;
+  border-color: #B9CABD;
+  border-radius: 16px;
+  box-shadow: 0 4px 14px rgba(12, 39, 30, .06);
+  transition: transform .18s ease-out, box-shadow .18s ease-out, border-color .18s ease-out, background-color .18s ease-out;
+}
+body[data-site-pilot="public"] .terms-summary article:hover,
+body[data-site-pilot="public"] .terms-summary article:focus-within {
+  transform: translateY(-4px);
+  border-color: #4E8769;
+  box-shadow: 0 12px 28px rgba(12, 39, 30, .13);
+}
+body[data-site-pilot="public"] .terms-summary a {
+  color: inherit;
+  text-decoration: none;
+  background: transparent;
+  border: 0;
+  box-shadow: none;
+}
+body[data-site-pilot="public"] .terms-summary a:hover { color: #17664E; text-decoration: none; }
+body[data-site-pilot="public"] .terms-summary p { margin-top: 8px; }
+@media (min-width: 760px) {
+  body[data-site-pilot="public"] .terms-summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  body[data-site-pilot="public"] .bike-card:not(.focused) { cursor: pointer; }
+  body[data-site-pilot="public"] .bike-card :is(a, button, summary, input, select, textarea, label) { cursor: pointer; }
+}
+
+/* Full footer with navigation and genuine contact actions. */
+body[data-site-pilot="public"] .site-footer {
+  margin-top: 48px;
+  padding: 40px 32px 24px;
+  color: #F4F0E2;
+  background: var(--premium-green);
+  border: 1px solid var(--premium-border);
+  border-radius: 16px 16px 0 0;
+}
+body[data-site-pilot="public"] .site-footer-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr) minmax(0, 1fr);
+  gap: 32px;
+}
+body[data-site-pilot="public"] .site-footer h2 {
+  margin: 0 0 12px;
+  color: #F4F0E2;
+  font: 400 24px/1.2 Georgia, 'Times New Roman', serif;
+  letter-spacing: -.02em;
+}
+body[data-site-pilot="public"] .site-footer nav { display: flex; flex-direction: column; align-items: flex-start; }
+body[data-site-pilot="public"] .site-footer nav h2 { font: 600 14px/1.3 'Segoe UI', Tahoma, system-ui, sans-serif; letter-spacing: .04em; text-transform: uppercase; }
+body[data-site-pilot="public"] .site-footer p { max-width: 42ch; color: #D8EFDF; line-height: 1.6; }
+body[data-site-pilot="public"] .site-footer a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  color: #F4F0E2;
+  text-decoration: none;
+  text-underline-offset: 4px;
+  transition: color .16s ease-out, transform .16s ease-out;
+}
+body[data-site-pilot="public"] .site-footer a:hover { color: #F8C25B; transform: translateX(2px); }
+body[data-site-pilot="public"] .site-footer a:focus-visible { outline-color: #F8A81C; }
+body[data-site-pilot="public"] .site-footer-note {
+  margin-top: 32px;
+  padding-top: 16px;
+  border-top: 1px solid rgba(216, 239, 223, .24);
+  font-size: 13px;
+}
+
+/* Labels and amounts each occupy one line on mobile only. */
+@media (max-width: 759px) {
+  body[data-site-pilot="public"] .rental-nav {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    width: 100%;
+  }
+  body[data-site-pilot="public"] .rental-nav a { min-height: 44px; padding: 4px; font-size: 12px; line-height: 1.3; }
+  body[data-site-pilot="public"] .bike-card :is(.fleet-prices, .fleet-dated-prices),
+  body[data-site-pilot="public"] .bike-card.focused :is(.fleet-prices, .fleet-dated-prices) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: stretch;
+    gap: 12px;
+    width: auto;
+  }
+  body[data-site-pilot="public"] .bike-card :is(.fleet-rate, .money-row) {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 12px;
+    width: 100%;
+    min-width: 0;
+  }
+  body[data-site-pilot="public"] .bike-card :is(.fleet-unit, .money-row dt) { flex: 0 1 auto; white-space: nowrap; }
+  body[data-site-pilot="public"] .bike-card :is(.fleet-amount, .money-row dd) {
+    flex: none;
+    margin: 0 0 0 auto;
+    text-align: right;
+    white-space: nowrap;
+  }
+  body[data-site-pilot="public"] .fine { margin-top: 32px; padding-top: 24px; }
+  body[data-site-pilot="public"] .terms-summary {
+    grid-template-columns: none;
+    grid-auto-flow: column;
+    grid-auto-columns: clamp(260px, 78vw, 340px);
+    gap: 16px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding-bottom: 12px;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: none;
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    scrollbar-color: #F8A81C rgba(22, 57, 43, .14);
+    cursor: grab;
+  }
+  body[data-site-pilot="public"] .terms-summary::-webkit-scrollbar { height: 10px; }
+  body[data-site-pilot="public"] .terms-summary::-webkit-scrollbar-track { background: rgba(22, 57, 43, .14); border-radius: 8px; }
+  body[data-site-pilot="public"] .terms-summary::-webkit-scrollbar-thumb { background: #F8A81C; border-radius: 8px; }
+  body[data-site-pilot="public"] .terms-summary.is-dragging { cursor: grabbing; scroll-behavior: auto; user-select: none; }
+  body[data-site-pilot="public"] .terms-summary article { padding: 20px; scroll-snap-align: none; }
+  body[data-site-pilot="public"] .terms-summary article:hover,
+  body[data-site-pilot="public"] .terms-summary article:focus-within { transform: none; }
+  body[data-site-pilot="public"] .site-footer { margin-top: 32px; padding: 32px 20px 20px; }
+  body[data-site-pilot="public"] .site-footer-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
+  body[data-site-pilot="public"] .site-footer-note { margin-top: 24px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-site-pilot="public"] :is(.terms-summary, .terms-summary article, .site-footer a) { scroll-behavior: auto; transition: none; }
+  body[data-site-pilot="public"] .terms-summary article:hover { transform: none; }
+}
+
+
+/* Version 1.0: shared navigation, editorial hero and supporting content. */
+body[data-site-pilot="public"] #saved-request-link { display: none !important; }
+body[data-site-pilot="public"] .mast-inner { min-height: 88px; }
+body[data-site-pilot="public"] .rental-nav { align-items: center; }
+body[data-site-pilot="public"] .rental-nav a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 8px 0;
+  font-size: 14px;
+}
+body[data-site-pilot="public"] .rental-nav a:hover { color: #F8C25B; }
+body[data-site-pilot="public"] .rental-nav .request-nav-link {
+  padding: 8px 16px;
+  border: 1px solid rgba(248, 194, 91, .58);
+  border-radius: 999px;
+}
+body[data-site-pilot="public"] .rental-nav .request-nav-link:hover { background: rgba(248, 168, 28, .12); }
+
+body[data-site-pilot="public"] .site-breadcrumb-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  min-height: 56px;
+  padding: 12px 0 4px;
+}
+body[data-site-pilot="public"] .breadcrumbs {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  color: #C7D8C9;
+  font-size: 13px;
+  line-height: 1.4;
+}
+body[data-site-pilot="public"] .breadcrumbs a { color: #F4F0E2; text-decoration: none; }
+body[data-site-pilot="public"] .breadcrumbs a:hover { color: #F8C25B; }
+body[data-site-pilot="public"] .breadcrumbs [aria-current="page"] { color: #B8CDBD; }
+body[data-site-pilot="public"] .breadcrumb-separator { color: #7E9B85; }
+body[data-site-pilot="public"] .listing-return {
+  display: inline-flex;
+  flex: none;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 8px 0 8px 16px;
+  border: 0;
+  color: #F8C25B;
+  background: transparent;
+  font: 600 14px/1.35 'Segoe UI', Tahoma, system-ui, sans-serif;
+}
+body[data-site-pilot="public"] .listing-return:hover { color: #FFDA8D; }
+body[data-site-pilot="public"] .listing-return svg,
+body[data-site-pilot="public"] .reviews-controls svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+body[data-site-pilot="public"] .site-hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1.04fr) minmax(340px, .96fr);
+  align-items: stretch;
+  min-height: clamp(450px, 42vw, 570px);
+  margin-top: 12px;
+  overflow: hidden;
+  color: #F4F0E2;
+  background: var(--premium-green);
+  border: 1px solid var(--premium-border);
+  border-radius: 24px;
+  box-shadow: 0 20px 52px rgba(5, 25, 17, .18);
+}
+body[data-site-pilot="public"] .site-hero .title-type {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  padding: clamp(32px, 4.6vw, 64px);
+}
+body[data-site-pilot="public"] .hero-eyebrow,
+body[data-site-pilot="public"] .section-kicker {
+  margin: 0 0 16px;
+  color: #F8C25B;
+  font: 650 12px/1.4 'Segoe UI', Tahoma, system-ui, sans-serif;
+  letter-spacing: .13em;
+  text-transform: uppercase;
+}
+body[data-site-pilot="public"] .site-hero h1 { font-size: clamp(46px, 5.2vw, 72px); text-shadow: none; }
+body[data-site-pilot="public"] .site-hero h1 span { white-space: normal; }
+body[data-site-pilot="public"] .hero-lead {
+  max-width: 45ch;
+  margin-top: 24px;
+  color: #D8EFDF;
+  font-size: 17px;
+  line-height: 1.65;
+}
+body[data-site-pilot="public"] .hero-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 12px 24px; margin-top: 32px; }
+body[data-site-pilot="public"] .hero-primary {
+  min-height: 52px;
+  padding: 14px 24px;
+  border-color: #F8C25B;
+  border-radius: 999px;
+  color: #16392B;
+  background: linear-gradient(160deg, #FFD071, #F8A81C);
+  box-shadow: 0 8px 22px rgba(5, 25, 17, .24), inset 0 1px 0 rgba(255, 255, 255, .55);
+}
+body[data-site-pilot="public"] .hero-primary:hover { background: linear-gradient(160deg, #FFDA8D, #FFB735); }
+body[data-site-pilot="public"] .hero-secondary { min-height: 44px; padding: 10px 0; color: #F4F0E2; text-underline-offset: 5px; }
+body[data-site-pilot="public"] .hero-secondary:hover { color: #F8C25B; }
+body[data-site-pilot="public"] .hero-assurances {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 22px;
+  margin: 28px 0 0;
+  padding: 0;
+  list-style: none;
+  color: #D8EFDF;
+  font-size: 13px;
+}
+body[data-site-pilot="public"] .hero-assurances li { display: flex; align-items: center; gap: 8px; }
+body[data-site-pilot="public"] .hero-assurances li::before {
+  content: "✓";
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 20px;
+  height: 20px;
+  border: 1px solid rgba(248, 194, 91, .5);
+  border-radius: 50%;
+  color: #F8C25B;
+}
+body[data-site-pilot="public"] .hero-assurances a { text-decoration: none; }
+body[data-site-pilot="public"] .hero-assurances a:hover { color: #F8C25B; }
+body[data-site-pilot="public"] .site-hero .title-photo { position: relative; inset: auto; z-index: 1; min-height: 100%; }
+body[data-site-pilot="public"] .site-hero .title-photo img { object-position: 58% center; }
+body[data-site-pilot="public"] .site-hero .title-photo::after {
+  background: linear-gradient(90deg, #16392B 0%, rgba(22, 57, 43, .5) 18%, transparent 52%),
+    linear-gradient(0deg, rgba(12, 39, 30, .22), transparent 50%);
+}
+
+body[data-site-pilot="public"] #result { padding-top: 56px; }
+body[data-site-pilot="public"] .catalog-head {
+  display: grid;
+  grid-template-columns: minmax(180px, auto) minmax(0, 1fr);
+  align-items: center;
+  gap: 24px;
+  min-height: 0;
+  padding: 0 0 24px;
+  border: 0;
+}
+body[data-site-pilot="public"] .catalog-head::before,
+body[data-site-pilot="public"] .catalog-head::after { display: none; }
+body[data-site-pilot="public"] .catalog-title-block { min-width: 0; }
+body[data-site-pilot="public"] .catalog-head h2 {
+  color: #F4F0E2;
+  font: 400 clamp(34px, 4vw, 48px)/1.1 Georgia, 'Times New Roman', serif;
+  letter-spacing: -.03em;
+}
+body[data-site-pilot="public"] .catalog-title-block .period { margin-top: 8px; }
+body[data-site-pilot="public"] .catalog-benefits {
+  display: grid;
+  justify-self: end;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  width: min(100%, 650px);
+  overflow: hidden;
+  color: #16392B;
+  background: #FFFFFF;
+  border: 1px solid #CBD5C8;
+  border-radius: 16px;
+}
+body[data-site-pilot="public"] .catalog-benefits > div { display: grid; align-content: center; gap: 2px; min-height: 72px; padding: 12px 18px; }
+body[data-site-pilot="public"] .catalog-benefits > div + div { border-left: 1px solid #CBD5C8; }
+body[data-site-pilot="public"] .catalog-benefits strong { font: 400 21px/1.2 Georgia, 'Times New Roman', serif; }
+body[data-site-pilot="public"] .catalog-benefits span { color: #4C6153; font-size: 12px; line-height: 1.35; }
+body[data-site-pilot="public"] .catalog-categories button { border-radius: 999px; }
+body[data-site-pilot="public"] .rental-entry-point { margin-top: 32px; }
+body[data-site-pilot="public"] .rental-entry-point > #calculator-open {
+  min-height: 54px;
+  border-color: #F8C25B;
+  border-radius: 14px;
+  color: #16392B;
+  background: linear-gradient(160deg, #FFD071, #F8A81C);
+  box-shadow: 0 8px 22px rgba(5, 25, 17, .18), inset 0 1px 0 rgba(255, 255, 255, .55);
+}
+body[data-site-pilot="public"] .rental-entry-point > #calculator-open:hover {
+  color: #16392B;
+  background: linear-gradient(160deg, #FFDA8D, #FFB735);
+}
+
+body[data-site-pilot="public"] .availability-flag {
+  position: absolute;
+  z-index: 4;
+  top: 12px;
+  right: 12px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  max-width: calc(100% - 24px);
+  min-height: 32px;
+  padding: 6px 10px;
+  border: 1px solid rgba(22, 57, 43, .1);
+  border-radius: 999px;
+  color: #16392B;
+  background: rgba(255, 252, 245, .94);
+  box-shadow: 0 4px 16px rgba(12, 39, 30, .14);
+  font: 650 12px/1.25 'Segoe UI', Tahoma, system-ui, sans-serif;
+  pointer-events: none;
+}
+body[data-site-pilot="public"] .availability-flag svg {
+  flex: none;
+  width: 17px;
+  height: 17px;
+  padding: 2px;
+  border-radius: 50%;
+  color: #F4F0E2;
+  background: #17664E;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+body[data-site-pilot="public"] :is(.travel-guide, .reviews) { margin-top: 56px; }
+body[data-site-pilot="public"] .section-heading { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; }
+body[data-site-pilot="public"] .section-heading h2 {
+  color: #F4F0E2;
+  font: 400 clamp(30px, 3.6vw, 44px)/1.12 Georgia, 'Times New Roman', serif;
+  letter-spacing: -.03em;
+}
+body[data-site-pilot="public"] .section-heading .section-kicker { margin-bottom: 8px; }
+body[data-site-pilot="public"] .compact-heading { padding: 0 32px 20px; }
+body[data-site-pilot="public"] .compact-heading h2 { color: #16392B; }
+body[data-site-pilot="public"] .compact-heading > a { flex: none; min-height: 44px; padding: 10px 0; color: #17664E; font-size: 14px; text-underline-offset: 5px; }
+body[data-site-pilot="public"] .travel-guide {
+  padding: 28px 0 12px;
+  color: #193C34;
+  background: #FFFFFF;
+  border: 1px solid #CBD5C8;
+  border-radius: 20px;
+}
+body[data-site-pilot="public"] .travel-guide-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 32px; padding: 0 32px; }
+body[data-site-pilot="public"] .guide-item { border-bottom: 1px solid #CBD5C8; }
+body[data-site-pilot="public"] .guide-item summary {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 58px;
+  padding: 8px 0;
+  list-style: none;
+  color: #16392B;
+  font: 650 15px/1.35 'Segoe UI', Tahoma, system-ui, sans-serif;
+}
+body[data-site-pilot="public"] .guide-item summary::-webkit-details-marker { display: none; }
+body[data-site-pilot="public"] .guide-item summary::after {
+  content: "+";
+  flex: none;
+  margin-left: auto;
+  color: #17664E;
+  font: 400 24px/1 'Segoe UI', Tahoma, system-ui, sans-serif;
+}
+body[data-site-pilot="public"] .guide-item[open] summary::after { content: "−"; }
+body[data-site-pilot="public"] .guide-number {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  color: #16392B;
+  background: #F8C25B;
+  font-size: 11px;
+  font-variant-numeric: tabular-nums;
+}
+body[data-site-pilot="public"] .guide-item p { padding: 0 0 18px 44px; color: #4C6153; font-size: 14px; line-height: 1.6; }
+
+body[data-site-pilot="public"] .reviews-disclaimer { margin-top: 8px; color: #B8CDBD; font-size: 13px; }
+body[data-site-pilot="public"] .reviews-summary { display: flex; flex: none; align-items: center; gap: 12px; }
+body[data-site-pilot="public"] .reviews-summary > strong { color: #F4F0E2; font: 400 44px/1 Georgia, 'Times New Roman', serif; }
+body[data-site-pilot="public"] .reviews-summary > span { display: grid; gap: 3px; }
+body[data-site-pilot="public"] .review-stars { color: #F8A81C; font-size: 15px; letter-spacing: .1em; }
+body[data-site-pilot="public"] .reviews-summary small { color: #B8CDBD; font-size: 11px; }
+body[data-site-pilot="public"] .reviews-carousel { margin-top: 24px; }
+body[data-site-pilot="public"] .reviews-track {
+  display: grid;
+  grid-template-columns: none;
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 32px) / 3);
+  gap: 16px;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding: 4px 4px 16px;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scroll-behavior: smooth;
+  scrollbar-width: thin;
+  scrollbar-color: #F8A81C rgba(22, 57, 43, .35);
+  cursor: grab;
+}
+body[data-site-pilot="public"] .reviews-track::-webkit-scrollbar { height: 8px; }
+body[data-site-pilot="public"] .reviews-track::-webkit-scrollbar-track { background: rgba(216, 239, 223, .16); border-radius: 999px; }
+body[data-site-pilot="public"] .reviews-track::-webkit-scrollbar-thumb { background: #F8A81C; border-radius: 999px; }
+body[data-site-pilot="public"] .reviews-track.is-dragging { cursor: grabbing; scroll-behavior: auto; scroll-snap-type: none; user-select: none; }
+body[data-site-pilot="public"] .review-card {
+  display: flex;
+  min-width: 0;
+  min-height: 274px;
+  flex-direction: column;
+  padding: 24px;
+  scroll-snap-align: start;
+  color: #193C34;
+  background: #F4F0E2;
+  border: 1px solid #CBD5C8;
+  border-radius: 16px;
+}
+body[data-site-pilot="public"] .review-card-top { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+body[data-site-pilot="public"] .review-demo { padding: 3px 8px; border: 1px solid #B9CABD; border-radius: 999px; color: #4C6153; font-size: 10px; text-transform: uppercase; }
+body[data-site-pilot="public"] .review-card blockquote { margin: 20px 0 24px; color: #193C34; font-size: 15px; line-height: 1.65; }
+body[data-site-pilot="public"] .review-card footer { display: flex; align-items: center; gap: 12px; margin-top: auto; }
+body[data-site-pilot="public"] .review-avatar { display: grid; flex: none; place-items: center; width: 42px; height: 42px; border-radius: 50%; color: #F4F0E2; background: var(--premium-green); font: 400 20px/1 Georgia, serif; }
+body[data-site-pilot="public"] .review-card footer > div { display: grid; gap: 2px; }
+body[data-site-pilot="public"] .review-card footer strong { color: #16392B; font-size: 14px; }
+body[data-site-pilot="public"] .review-card footer div span { color: #4C6153; font-size: 11px; }
+body[data-site-pilot="public"] .reviews-controls { display: flex; align-items: center; gap: 16px; margin-top: 12px; }
+body[data-site-pilot="public"] .reviews-controls > p { min-width: 38px; color: #B8CDBD; font-size: 13px; font-variant-numeric: tabular-nums; }
+body[data-site-pilot="public"] .reviews-controls > div { display: flex; gap: 8px; }
+body[data-site-pilot="public"] .reviews-controls button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 1px solid #718C78;
+  border-radius: 50%;
+  color: #F4F0E2;
+  background: transparent;
+  transition: color .16s ease-out, background-color .16s ease-out, transform .16s ease-out;
+}
+body[data-site-pilot="public"] .reviews-controls button:hover { color: #16392B; background: #F8A81C; transform: translateY(-2px); }
+body[data-site-pilot="public"] .reviews-controls > a { min-height: 44px; margin-left: auto; padding: 10px 0; color: #F8C25B; font-size: 14px; text-underline-offset: 5px; }
+
+@media (max-width: 1050px) {
+  body[data-site-pilot="public"] .catalog-head { grid-template-columns: minmax(0, 1fr); }
+  body[data-site-pilot="public"] .catalog-benefits { justify-self: stretch; width: 100%; max-width: none; }
+  body[data-site-pilot="public"] .site-hero { grid-template-columns: minmax(0, 1.1fr) minmax(300px, .9fr); }
+}
+@media (max-width: 759px) {
+  body[data-site-pilot="public"] .mast-inner { min-height: 0; flex-wrap: wrap; padding: 12px 0; }
+  body[data-site-pilot="public"] .rental-nav { order: 3; }
+  body[data-site-pilot="public"] .rental-nav a { padding: 6px 4px; font-size: 11px; }
+  body[data-site-pilot="public"] .rental-nav .request-nav-link { padding: 6px 4px; border-radius: 12px; }
+  body[data-site-pilot="public"] .site-breadcrumb-row { min-height: 48px; padding-top: 8px; }
+  body[data-site-pilot="public"] .breadcrumbs { gap: 4px 7px; font-size: 12px; }
+  body[data-site-pilot="public"].listing-view .site-breadcrumb-row { align-items: flex-start; flex-direction: column; gap: 0; padding-bottom: 8px; }
+  body[data-site-pilot="public"] .listing-return { min-height: 40px; padding: 4px 0; }
+  body[data-site-pilot="public"] .site-hero {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    min-height: 560px;
+    margin-top: 8px;
+    border-radius: 20px;
+  }
+  body[data-site-pilot="public"] .site-hero .title-type { padding: 32px 24px; }
+  body[data-site-pilot="public"] .site-hero h1 { font-size: clamp(43px, 13vw, 58px); }
+  body[data-site-pilot="public"] .hero-lead { margin-top: 20px; font-size: 15px; }
+  body[data-site-pilot="public"] .hero-actions { gap: 12px 20px; margin-top: 28px; }
+  body[data-site-pilot="public"] .hero-assurances { align-items: flex-start; flex-direction: column; margin-top: 24px; }
+  body[data-site-pilot="public"] .site-hero .title-photo { position: absolute; inset: 0; z-index: -1; }
+  body[data-site-pilot="public"] .site-hero .title-photo img { object-position: 62% center; }
+  body[data-site-pilot="public"] .site-hero .title-photo::after { background: linear-gradient(90deg, rgba(12, 39, 30, .96), rgba(12, 39, 30, .72) 70%, rgba(12, 39, 30, .48)); }
+  body[data-site-pilot="public"] #result { padding-top: 40px; }
+  body[data-site-pilot="public"] .catalog-head { gap: 20px; padding-bottom: 20px; }
+  body[data-site-pilot="public"] .catalog-benefits > div { min-height: 70px; padding: 10px; }
+  body[data-site-pilot="public"] .catalog-benefits strong { font-size: 17px; }
+  body[data-site-pilot="public"] .catalog-benefits span { font-size: 11px; }
+  body[data-site-pilot="public"] .availability-flag { top: 8px; right: 8px; min-height: 28px; padding: 4px 8px; font-size: 10px; }
+  body[data-site-pilot="public"] :is(.travel-guide, .reviews) { margin-top: 40px; }
+  body[data-site-pilot="public"] .section-heading { align-items: flex-start; gap: 20px; }
+  body[data-site-pilot="public"] .section-heading h2 { font-size: 34px; }
+  body[data-site-pilot="public"] .compact-heading { align-items: flex-start; flex-direction: column; gap: 4px; padding: 0 20px 12px; }
+  body[data-site-pilot="public"] .travel-guide { padding-top: 24px; border-radius: 16px; }
+  body[data-site-pilot="public"] .travel-guide-grid { grid-template-columns: minmax(0, 1fr); padding: 0 20px; }
+  body[data-site-pilot="public"] .guide-item summary { min-height: 54px; font-size: 14px; }
+  body[data-site-pilot="public"] .guide-item p { padding-left: 44px; font-size: 13px; }
+  body[data-site-pilot="public"] .reviews-heading { align-items: flex-end; }
+  body[data-site-pilot="public"] .reviews-summary > strong { font-size: 36px; }
+  body[data-site-pilot="public"] .reviews-summary .review-stars { font-size: 11px; }
+  body[data-site-pilot="public"] .reviews-track { grid-auto-columns: 84%; gap: 12px; }
+  body[data-site-pilot="public"] .review-card { min-height: 260px; padding: 20px; }
+  body[data-site-pilot="public"] .reviews-controls { flex-wrap: wrap; gap: 8px 12px; }
+  body[data-site-pilot="public"] .reviews-controls > a { margin-left: auto; }
+}
+@media (max-width: 390px) {
+  body[data-site-pilot="public"] .brand-type { font-size: 25px; }
+  body[data-site-pilot="public"] .reviews-heading { align-items: flex-start; flex-direction: column; }
+  body[data-site-pilot="public"] .reviews-summary { align-self: flex-end; margin-top: -12px; }
+  body[data-site-pilot="public"] .reviews-track { grid-auto-columns: 88%; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-site-pilot="public"] :is(.reviews-track, .reviews-controls button) { scroll-behavior: auto; transition: none; }
+  body[data-site-pilot="public"] .reviews-controls button:hover { transform: none; }
+}
+
+
+/* The brandbook canvas is cream: keep secondary navigation and headings dark. */
+body[data-site-pilot="public"] .breadcrumbs { color: #4C6153; }
+body[data-site-pilot="public"] .breadcrumbs a { color: #16392B; }
+body[data-site-pilot="public"] .breadcrumbs a:hover { color: #17664E; }
+body[data-site-pilot="public"] .breadcrumbs [aria-current="page"] { color: #4C6153; }
+body[data-site-pilot="public"] .breadcrumb-separator { color: #8A9B8E; }
+body[data-site-pilot="public"] .listing-return { color: #17664E; }
+body[data-site-pilot="public"] .listing-return:hover { color: #0C271E; }
+body[data-site-pilot="public"] .catalog-head h2,
+body[data-site-pilot="public"] .section-heading h2,
+body[data-site-pilot="public"] .reviews-summary > strong { color: #16392B; }
+body[data-site-pilot="public"] .section-heading .section-kicker { color: #9A6509; }
+body[data-site-pilot="public"] .reviews-disclaimer,
+body[data-site-pilot="public"] .reviews-summary small,
+body[data-site-pilot="public"] .reviews-controls > p { color: #4C6153; }
+body[data-site-pilot="public"] .reviews-controls button { color: #16392B; border-color: #8A9B8E; }
+body[data-site-pilot="public"] .reviews-controls button:hover { color: #16392B; background: #F8A81C; }
+body[data-site-pilot="public"] .reviews-controls > a { color: #8B5B06; }
+body[data-site-pilot="public"] .reviews-track { scrollbar-color: #C9850E rgba(22, 57, 43, .12); }
+body[data-site-pilot="public"] .reviews-track::-webkit-scrollbar-track { background: rgba(22, 57, 43, .12); }
+body[data-site-pilot="public"] .reviews-track::-webkit-scrollbar-thumb { background: #C9850E; }
+
+
+/* More breathing room around the reviews and before the footer. */
+body[data-site-pilot="public"] .reviews { margin-top: 80px; }
+body[data-site-pilot="public"] .site-footer { margin-top: 80px; }
+@media (max-width: 759px) {
+  body[data-site-pilot="public"] .reviews { margin-top: 56px; }
+  body[data-site-pilot="public"] .site-footer { margin-top: 48px; }
+}
+
+
+/* Request support follows the same full-width grid as the rest of the site. */
+body[data-site-pilot="public"].request-view #receipt-page {
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 24px 0 0;
+}
+body[data-site-pilot="public"].request-view #receipt-missing { padding-top: 0; }
+body[data-site-pilot="public"].request-view #receipt-missing h1 { font-size: clamp(36px, 4.5vw, 52px); }
+body[data-site-pilot="public"].request-view #receipt-missing > p { max-width: 70ch; line-height: 1.65; }
+body[data-site-pilot="public"].request-view #request-support-form {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 20px 24px;
+  width: 100%;
+  max-width: none;
+  margin: 28px 0 20px;
+}
+body[data-site-pilot="public"].request-view #request-support-form > .action { grid-column: 1 / -1; width: 100%; min-height: 52px; }
+body[data-site-pilot="public"].request-view #receipt-missing > .back-to-catalogue { display: inline-flex; width: fit-content; }
+@media (max-width: 759px) {
+  body[data-site-pilot="public"].request-view #receipt-page { padding-top: 16px; }
+  body[data-site-pilot="public"].request-view #request-support-form { grid-template-columns: minmax(0, 1fr); gap: 16px; margin-top: 24px; }
+}
+
+
+/* Information pages use the same 71rem container as the catalogue. */
+body[data-site-pilot="public"] .rental-info-page {
+  max-width: none;
+}
+body[data-site-pilot="public"] :is(.rental-terms-page p, .guide-head p) { max-width: none; }
+body[data-site-pilot="public"] .rental-terms-page .help-actions {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: 100%;
+  max-width: none;
+  padding-right: 0;
+  padding-left: 0;
+}
+@media (max-width: 759px) {
+  body[data-site-pilot="public"] .rental-terms-page .help-actions { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+
+/* Terms navigation mirrors the rounded catalogue category controls. */
+body[data-site-pilot="public"] .rental-terms-page .terms-index {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 24px;
+}
+body[data-site-pilot="public"] .rental-terms-page .terms-index a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 7px 13px;
+  border: 1px solid #9AA998;
+  border-radius: 999px;
+  color: #214434;
+  background: #FFFDF5;
+  font: 650 14px/1.2 'Segoe UI', Tahoma, system-ui, sans-serif;
+  text-decoration: none;
+  transition: background-color .16s ease-out, border-color .16s ease-out;
+}
+body[data-site-pilot="public"] .rental-terms-page .terms-index a:hover {
+  border-color: #7E927D;
+  background: #E8EDE1;
+  text-decoration: none;
+}
+@media (max-width: 739px) {
+  body[data-site-pilot="public"] .rental-terms-page .terms-index a { flex: 1 0 auto; padding-inline: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-site-pilot="public"] .rental-terms-page .terms-index a { transition: none; }
+}
+
+
+/* Wide brand layout, consistent editorial rhythm and divider-free sections. */
+body[data-site-pilot="public"] :is(.wrap, .mast-inner) {
+  width: min(calc(100% - var(--gutter) * 2), 1600px);
+}
+body[data-site-pilot="public"] :is(h1, h2, h3, h4) {
+  font-family: Georgia, 'Times New Roman', serif;
+  font-weight: 400;
+  letter-spacing: -.025em;
+  text-wrap: balance;
+}
+body[data-site-pilot="public"] :is(h1, h2) { line-height: 1.12; }
+body[data-site-pilot="public"] :is(h3, h4) { line-height: 1.25; }
+body[data-site-pilot="public"] .site-footer nav h2 {
+  font-family: 'Segoe UI', Tahoma, system-ui, sans-serif;
+  font-weight: 600;
+  letter-spacing: .04em;
+}
+body[data-site-pilot="public"] #result-count { display: none !important; }
+body[data-site-pilot="public"] :is(.terms-summary article, .review-card, .guide-item) { background: #FFFFFF; }
+body[data-site-pilot="public"] :is(.fine, .travel-guide, .reviews, .site-footer) { margin-top: 64px; }
+body[data-site-pilot="public"] .fine { padding-top: 0; padding-bottom: 0; }
+body[data-site-pilot="public"] :is(.fine, .catalog-head, .guide-head, .site-footer-note,
+  .rental-terms-page section, .rent-calculator .prices, .calculator-budget,
+  .listing-availability, .travel-guide .guide-item) {
+  border-top: 0;
+  border-bottom: 0;
+}
+body[data-site-pilot="public"] .rental-terms-page section { padding: 24px 0; }
+body[data-site-pilot="public"] .rent-calculator .prices:not(:empty) { padding-top: 16px; }
+body[data-site-pilot="public"] .calculator-budget[open] { padding-bottom: 16px; }
+
+/* A quiet, centred doorway to the full rider guide. */
+body[data-site-pilot="public"] .travel-guide-teaser {
+  display: block;
+  width: 100%;
+  padding: 36px 24px;
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+  transition: border-color .18s ease-out, box-shadow .18s ease-out, transform .18s ease-out;
+}
+body[data-site-pilot="public"] .travel-guide-teaser:hover {
+  border-color: #7E927D;
+  box-shadow: 0 12px 30px rgba(12, 39, 30, .1);
+  transform: translateY(-2px);
+}
+body[data-site-pilot="public"] .travel-guide-teaser .section-kicker { margin-bottom: 12px; color: #9A6509; }
+body[data-site-pilot="public"] .travel-guide-teaser h2 {
+  color: #16392B;
+  font-size: clamp(32px, 3.6vw, 46px);
+}
+body[data-site-pilot="public"] .guide-teaser-copy {
+  max-width: 62ch;
+  margin: 16px auto 24px;
+  color: #4C6153;
+  font-size: 16px;
+  line-height: 1.65;
+}
+body[data-site-pilot="public"] .guide-teaser-cta {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 1px solid #9AA998;
+  border-radius: 999px;
+  color: #214434;
+  background: #FFFFFF;
+  font: 650 14px/1.2 'Segoe UI', Tahoma, system-ui, sans-serif;
+  transition: color .16s ease-out, background-color .16s ease-out, border-color .16s ease-out;
+}
+body[data-site-pilot="public"] .travel-guide-teaser:hover .guide-teaser-cta {
+  border-color: #C9850E;
+  color: #16392B;
+  background: #F8C25B;
+}
+
+/* The full guide retains the accordion, now as six spacious white cards. */
+body[data-site-pilot="public"] .rental-guide-page { padding-top: 24px; }
+body[data-site-pilot="public"] .guide-page-head { max-width: 820px; margin: 24px 0 32px; }
+body[data-site-pilot="public"] .guide-page-head .section-kicker { color: #9A6509; }
+body[data-site-pilot="public"] .guide-page-head h1 {
+  margin: 0;
+  color: #16392B;
+  font-size: clamp(40px, 5vw, 64px);
+}
+body[data-site-pilot="public"] .guide-page-head > p:last-child {
+  max-width: 68ch;
+  margin-top: 16px;
+  color: #4C6153;
+  font-size: 17px;
+  line-height: 1.65;
+}
+body[data-site-pilot="public"] .guide-page-card { margin-top: 0; padding: 24px 32px; }
+body[data-site-pilot="public"] .guide-page-card .travel-guide-grid { gap: 16px 24px; padding: 0; }
+body[data-site-pilot="public"] .guide-page-card .guide-item {
+  align-self: start;
+  padding: 0 16px;
+  border: 1px solid #CBD5C8;
+  border-radius: 14px;
+}
+body[data-site-pilot="public"] .guide-page-card .guide-item[open] { border-color: #8A9B8E; }
+
+@media (max-width: 759px) {
+  body[data-site-pilot="public"] :is(.fine, .travel-guide, .reviews, .site-footer) { margin-top: 40px; }
+  body[data-site-pilot="public"] .travel-guide-teaser { padding: 28px 20px; border-radius: 16px; }
+  body[data-site-pilot="public"] .travel-guide-teaser h2 { font-size: 32px; }
+  body[data-site-pilot="public"] .guide-teaser-copy { margin-block: 12px 20px; font-size: 15px; }
+  body[data-site-pilot="public"] .rental-guide-page { padding-top: 16px; }
+  body[data-site-pilot="public"] .guide-page-head { margin: 16px 0 24px; }
+  body[data-site-pilot="public"] .guide-page-head h1 { font-size: 38px; }
+  body[data-site-pilot="public"] .guide-page-head > p:last-child { font-size: 16px; }
+  body[data-site-pilot="public"] .guide-page-card { padding: 20px; border-radius: 16px; }
+  body[data-site-pilot="public"] .guide-page-card .travel-guide-grid { gap: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  body[data-site-pilot="public"] :is(.travel-guide-teaser, .guide-teaser-cta) { transition: none; }
+  body[data-site-pilot="public"] .travel-guide-teaser:hover { transform: none; }
+}

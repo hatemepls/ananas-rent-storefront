@@ -1,7 +1,7 @@
 // This file runs only inside the generated preview. No requests leave the browser.
 (() => {
   const bikes = [
-    {slug: "demo-adv", name: "Honda ADV 160", size: "large", photo: "adv", availability: "available", daily: 450},
+    {slug: "demo-adv", name: "Honda ADV 160", size: "large", photo: "adv", availability: "available", daily: 450, features: ["helmets", "phone_holder"]},
     {slug: "demo-scoopy", name: "Honda Scoopy", size: "small", photo: null, availability: "on_request", daily: 250},
     {slug: "demo-nmax", name: "Yamaha NMAX", size: "medium", photo: null, availability: "busy", daily: 350},
     {slug: "demo-city", name: "Honda City", vehicle_type: "car", size: null, photo: null, availability: "on_request", daily: 1000}
@@ -46,11 +46,74 @@
     const states = {available:"free", on_request:"unknown", busy:"busy"};
     const items = bikes.map(bike => ({
       ...bike, vehicle_type:bike.vehicle_type || "motorbike", rented_until:null,
-      features:["helmets"], rates:{day:bike.daily * 100, month:bike.daily * 2000},
+      features:bike.features || ["helmets"], rates:{day:bike.daily * 100, month:bike.daily * 2000},
       calendar:Array(30).fill(states[bike.availability]),
       ...(dated ? quote(bike, days) : {})
     }));
     const period = dated ? {start, end, days} : {};
     return json({demo:false, inquiries_enabled:true, calendar_start:today, ...period, items});
   };
+})();
+
+// Mouse dragging complements native touch scrolling in the mobile catalogue previews.
+(() => {
+  let drag = null;
+  let suppressClick = null;
+  const carouselAt = target => {
+    const carousel = target.closest?.("body[data-site-pilot] .cards, body[data-site-pilot] .terms-summary, body[data-site-pilot] .listing-gallery-track, body[data-site-pilot] .reviews-track");
+    if (!carousel || carousel.querySelector(".bike-card.focused")) return null;
+    const style = getComputedStyle(carousel);
+    return style.overflowX === "auto" && carousel.scrollWidth > carousel.clientWidth ? carousel : null;
+  };
+  document.addEventListener("pointerdown", event => {
+    if (event.pointerType !== "mouse" || event.button !== 0) return;
+    const carousel = carouselAt(event.target);
+    if (!carousel) return;
+    drag = {carousel, pointerId:event.pointerId, startX:event.clientX, startScroll:carousel.scrollLeft, moved:false};
+  });
+  document.addEventListener("pointermove", event => {
+    if (!drag || event.pointerId !== drag.pointerId) return;
+    const distance = event.clientX - drag.startX;
+    if (!drag.moved && Math.abs(distance) < 6) return;
+    if (!drag.moved) {
+      drag.moved = true;
+      drag.carousel.classList.add("is-dragging");
+      drag.carousel.setPointerCapture(event.pointerId);
+    }
+    event.preventDefault();
+    drag.carousel.scrollLeft = drag.startScroll - distance;
+  }, {passive:false});
+  const finish = event => {
+    if (!drag || event.pointerId !== drag.pointerId) return;
+    if (drag.moved) {
+      suppressClick = drag.carousel;
+      drag.carousel.classList.remove("is-dragging");
+      if (drag.carousel.hasPointerCapture(event.pointerId)) drag.carousel.releasePointerCapture(event.pointerId);
+      setTimeout(() => { suppressClick = null; }, 0);
+    }
+    drag = null;
+  };
+  document.addEventListener("pointerup", finish);
+  document.addEventListener("pointercancel", finish);
+  document.addEventListener("click", event => {
+    if (!suppressClick || !suppressClick.contains(event.target)) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  }, true);
+  document.addEventListener("dragstart", event => {
+    if (carouselAt(event.target)) event.preventDefault();
+  });
+})();
+
+// Desktop cards open their listing anywhere outside an existing control.
+// Mobile keeps the explicit Details link so horizontal swipes stay natural.
+(() => {
+  const desktop = window.matchMedia("(min-width: 760px)");
+  document.addEventListener("click", event => {
+    if (!desktop.matches || event.button !== 0 || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    const card = event.target.closest?.(".bike-card:not(.focused)");
+    if (!card || event.target.closest("a, button, input, select, textarea, summary, details, label")) return;
+    if (window.getSelection()?.toString()) return;
+    card.querySelector(".listing-details")?.click();
+  });
 })();
